@@ -1,66 +1,67 @@
-/* JOLIES MAINS — Accueil : prestations phares, formations, Instagram, boutique */
+/* JOLIES MAINS — Accueil : choix du profil, classeurs, carte prestations */
 (function () {
   "use strict";
   var JM = window.JM;
-  var arrow = JM.icon("arrow");
 
-  /* Prestations mises en avant (noms tels que dans data/prestations.js) */
-  var FEATURED = ["Pose américaine / Gel X", "Semi-permanent", "Gainage", "Pose chablon"];
-  var TEASERS = {
-    "Pose américaine / Gel X": "Une capsule en gel sur l'intégralité de l'ongle.",
-    "Semi-permanent": "Une tenue longue durée, bien plus résistante qu'un vernis.",
-    "Gainage": "Le gel appliqué sur l'ongle naturel.",
-    "Pose chablon": "L'extension sculptée, pour un ongle bien fin."
-  };
-
-  function findService(name) {
-    var found = null;
-    JM.prestations.forEach(function (c) { c.services.forEach(function (s) { if (s.nom === name) found = s; }); });
-    return found;
-  }
-  function minPrice(s) {
-    var nums = s.variantes.map(function (v) { var m = String(v.prix).match(/\d+/); return m ? +m[0] : Infinity; });
-    var min = Math.min.apply(null, nums);
-    return isFinite(min) ? min + " €" : "";
-  }
-
-  var pc = document.getElementById("home-prestations");
-  if (pc) {
-    pc.innerHTML = FEATURED.map(function (name, i) {
-      var s = findService(name);
-      if (!s) return "";
-      return '<a class="p-card" href="prestations.html#poses" data-reveal data-reveal-delay="' + i + '">' +
-        '<div class="media media--zoom p-card__media">' + JM.img(s.image, s.nom, { small: true }) + '</div>' +
-        '<div class="p-card__top"><h3 class="p-card__title">' + JM.title(s.nom) + '</h3><span class="p-card__price">dès ' + minPrice(s) + '</span></div>' +
-        '<p class="p-card__text">' + JM.esc(TEASERS[name] || "") + '</p></a>';
-    }).join("");
+  /* 1. « Je suis cliente » / « Je veux me former » -------------------- */
+  var profile = document.querySelector("[data-profile]");
+  if (profile) {
+    var sw = profile.querySelector(".profile__switch");
+    var btns = profile.querySelectorAll("[data-profile-btn]");
+    var panels = profile.querySelectorAll("[data-profile-panel]");
+    var select = function (key, focus) {
+      sw.setAttribute("data-active", key);
+      btns.forEach(function (b) {
+        var on = b.getAttribute("data-profile-btn") === key;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on && focus) b.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.getAttribute("data-profile-panel") !== key; });
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b.getAttribute("data-profile-btn")); });
+      /* Flèches gauche / droite pour passer d'une option à l'autre */
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var next = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+        select(next.getAttribute("data-profile-btn"), true);
+      });
+    });
   }
 
-  var fl = document.getElementById("home-formations");
-  if (fl) {
-    fl.innerHTML = JM.formations.map(function (f, i) {
-      return '<a class="f-row" href="formation.html?id=' + f.id + '" data-reveal data-reveal-delay="' + Math.min(i, 3) + '">' +
-        '<span class="numeral">' + String(i + 1).padStart(2, "0") + '</span>' +
-        '<span class="f-row__title">' + JM.esc(f.titre) + '</span>' +
-        '<span class="f-row__meta f-row__meta--level">' + f.niveau + '</span>' +
-        '<span class="f-row__meta">' + f.duree + ' · groupe</span>' +
-        '<span class="f-row__arrow">' + arrow + '</span></a>';
-    }).join("");
+  /* 2. Classeurs : le classeur survolé, sélectionné ou ciblé s'ouvre --- */
+  var folders = document.querySelector("[data-folders]");
+  if (folders) {
+    var items = folders.querySelectorAll(".folder");
+    var wide = window.matchMedia("(min-width: 900px)");
+    var touch = window.matchMedia("(hover: none)");
+    var activate = function (li) {
+      items.forEach(function (x) { x.classList.toggle("is-active", x === li); });
+    };
+    items.forEach(function (li) {
+      li.addEventListener("mouseenter", function () { if (wide.matches) activate(li); });
+      li.addEventListener("focusin", function () { activate(li); });
+      /* Sur écran tactile large : un premier toucher ouvre, le second navigue */
+      li.querySelector("a").addEventListener("click", function (e) {
+        if (wide.matches && touch.matches && !li.classList.contains("is-active")) {
+          e.preventDefault();
+          activate(li);
+        }
+      });
+    });
   }
 
-  var ig = document.getElementById("home-insta");
-  if (ig) {
-    var picks = ["pose-americaine", "nail-art", "gainage", "semi-permanent-bordeaux", "formation-atelier", "capsules-gel-chrome"];
-    ig.innerHTML = picks.map(function (p, i) {
-      return '<a class="insta-tile" href="' + JM.site.instagram.url + '" target="_blank" rel="noopener" aria-label="Voir le compte Instagram (nouvel onglet)" data-reveal data-reveal-delay="' + (i % 4) + '">' +
-        JM.img(p, "", { small: true }) + '<span class="insta-tile__icon">' + JM.icon("instagram") + '</span></a>';
-    }).join("");
+  /* 3. Carte prestations : tarif d'appel réel, issu des données Square -- */
+  var priceEl = document.getElementById("bento-price");
+  if (priceEl && JM.prestations) {
+    var min = Infinity;
+    JM.prestations.forEach(function (c) {
+      if (c.id !== "poses") return;
+      c.services.forEach(function (s) {
+        s.variantes.forEach(function (v) { var m = String(v.prix).match(/\d+/); if (m) min = Math.min(min, +m[0]); });
+      });
+    });
+    if (isFinite(min)) priceEl.innerHTML = "Poses complètes <strong>dès " + min + " €</strong>";
   }
-
-  var books = document.getElementById("home-books");
-  if (books) {
-    books.innerHTML = JM.boutique.slice(0, 3).map(function (p) { return JM.cover(p); }).join("");
-  }
-
-  JM.reveal();
 })();

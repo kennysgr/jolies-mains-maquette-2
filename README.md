@@ -21,6 +21,15 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 | `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
 | `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
 
+## Version 2
+
+- Styles V2 dans `assets/css/v2.css`, chargé après `style.css` sur toutes les pages.
+- Accueil raccourci : ouverture avec le sélecteur « Je suis cliente / Je veux me former », classeurs vers chaque univers, cartes « L'essentiel », réalisations et contact.
+- Barre de navigation avec les rubriques principales et un bouton « Réserver » toujours visible ; menu complet (L'institut, Boutique…) derrière « Menu ».
+- Pied de page avec le grand « Jolies Mains ».
+- FAQ avec recherche et filtres par catégorie.
+- Point de restauration de la V1 : branche `v1-stable` du dépôt.
+
 ## Modifier les contenus
 
 Tous les textes et toutes les données se modifient dans `assets/js/data/`, sans toucher au code :
