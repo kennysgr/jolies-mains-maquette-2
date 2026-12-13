@@ -50,11 +50,11 @@ Puis ouvrir `http://localhost:8000/`.
 
 ## Publier sur GitHub Pages
 
-1. Pousser le contenu de ce dossier sur la branche `main` du dépôt `jolies-mains-maquette`.
+1. Pousser le contenu de ce dossier sur la branche `main` du dépôt `jolies-mains-maquette-2`.
 2. Dans le dépôt : **Settings → Pages → Build and deployment → Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
-3. Après une à deux minutes, le site est en ligne à `https://<compte>.github.io/jolies-mains-maquette/`.
+3. Après une à deux minutes, le site est en ligne à `https://<compte>.github.io/jolies-mains-maquette-2/`.
 
-Tous les chemins sont relatifs : le site fonctionne dans ce sous-dossier sans réglage. Seul `404.html` contient `<base href="/jolies-mains-maquette/">` ; il faudra l'adapter si le dépôt est renommé.
+Tous les chemins sont relatifs : le site fonctionne dans ce sous-dossier sans réglage. Seul `404.html` contient `<base href="/jolies-mains-maquette-2/">` ; il faudra l'adapter si le dépôt est renommé.
 
 ## Crédits
 
