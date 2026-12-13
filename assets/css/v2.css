@@ -363,7 +363,15 @@ a.bcard:hover .bcard__media img { transform: scale(1.04); }
   .menu__info { overflow-wrap: anywhere; min-width: 0; }
   .menu__bottom { font-size: 0.64rem; letter-spacing: 0.16em; }
 }
+/* Fiche formation : la colonne ne doit jamais dépasser l'écran */
+.detail > * { min-width: 0; }
+.choice__title, .choice__sub { display: block; }
+.f-row__title { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+
 @media (max-width: 374px) {
+  .f-row__title { font-size: 1.25rem; }
+  .choice__box:has(> .btn) { grid-template-columns: 1fr !important; }
+  .choice__box > .btn { justify-self: start; }
   .site-header .logo__sub { display: none; }
   .header-cta { padding: 0.55rem 0.7rem; font-size: 0.62rem; letter-spacing: 0.14em; }
   .menu-toggle { width: 40px; }
