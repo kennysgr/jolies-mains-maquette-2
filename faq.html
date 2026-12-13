@@ -11,6 +11,7 @@
   <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/v2.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-page="faq" data-header="dark">
@@ -27,9 +28,18 @@
       </div>
     </header>
 
-    <section class="section" aria-label="Questions et réponses">
-      <div class="container faq-layout">
-        <nav class="faq-nav" id="faq-nav" aria-label="Catégories de questions"></nav>
+    <section class="section section--tight" aria-label="Questions et réponses">
+      <div class="container faq-v2">
+        <div class="faq-tools">
+          <div class="faq-search" role="search">
+            <label class="sr-only" for="faq-q">Rechercher une question</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="faq-q" type="search" placeholder="Rechercher : ongles rongés, carte cadeau, formation…" autocomplete="off" spellcheck="false">
+            <button class="faq-search__clear" type="button" id="faq-clear" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+          </div>
+          <div class="faq-filters" id="faq-filters" role="group" aria-label="Filtrer par catégorie"></div>
+          <p class="faq-status" id="faq-status" aria-live="polite"></p>
+        </div>
         <div id="faq"></div>
       </div>
     </section>

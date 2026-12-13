@@ -57,7 +57,7 @@
   /* ------------------------------------------------------------------ */
   var NAV = [
     { id: "accueil", label: "Accueil", href: "index.html" },
-    { id: "maison", label: "La Maison", href: "maison.html" },
+    { id: "maison", label: "L'institut", href: "maison.html" },
     { id: "prestations", label: "Prestations", href: "prestations.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
     { id: "coaching", label: "Coaching privé", href: "coaching.html" },
@@ -72,24 +72,37 @@
 
   function current(id) { return id === page || (page === "formation" && id === "formations") || (page === "espace" && id === "boutique") ? ' aria-current="page"' : ""; }
 
+  /* Barre principale : les rubriques essentielles, en mots simples */
+  var BAR = [
+    { id: "prestations", label: "Prestations", href: "prestations.html" },
+    { id: "formations", label: "Formations", href: "formations.html" },
+    { id: "coaching", label: "Coaching", href: "coaching.html" },
+    { id: "galerie", label: "Galerie", href: "galerie.html" },
+    { id: "faq", label: "FAQ", href: "faq.html" },
+    { id: "contact", label: "Contact", href: "contact.html" }
+  ];
+
   function renderHeader() {
     var mount = doc.getElementById("site-header");
     if (!mount) return;
+    var links = BAR.map(function (n) {
+      return '<li><a class="nav-bar__link" href="' + n.href + '"' + current(n.id) + '>' + n.label + '</a></li>';
+    }).join("");
     mount.outerHTML =
       '<header class="site-header" id="site-header" data-tone="' + tone + '">' +
         '<div class="container site-header__inner">' +
-          '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-open">' +
-            '<span class="menu-toggle__icon" aria-hidden="true"></span><span class="menu-toggle__label">Menu</span>' +
-            '<span class="sr-only">Ouvrir le menu</span>' +
-          '</button>' +
           '<a class="logo" href="index.html" aria-label="Jolies Mains — retour à l\'accueil">' +
-            '<span class="logo__word">Jolies Mains</span><span class="logo__sub">Haute onglerie · Rennes</span>' +
+            '<span class="logo__word">Jolies Mains</span><span class="logo__sub">Onglerie &amp; formations · Rennes</span>' +
           '</a>' +
+          '<nav class="nav-bar" aria-label="Rubriques principales"><ul>' + links + '</ul></nav>' +
           '<div class="header-actions">' +
-            '<a class="header-link header-link--desktop" href="formations.html"' + current("formations") + '>Formations</a>' +
             '<a class="btn btn--sm header-cta" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver un rendez-vous sur Square (nouvel onglet)">' +
               '<span class="header-cta__label">Réserver</span>' +
             '</a>' +
+            '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-open">' +
+              '<span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"></span>' +
+              '<span class="sr-only">Ouvrir le menu complet</span>' +
+            '</button>' +
           '</div>' +
         '</div>' +
       '</header>';
@@ -110,11 +123,11 @@
     el.innerHTML =
       '<div class="container menu__top">' +
         '<button class="menu__close" type="button" id="menu-close">' + JM.icon("close") + '<span>Fermer</span></button>' +
-        '<a class="logo" href="index.html"><span class="logo__word">Jolies Mains</span><span class="logo__sub">Haute onglerie · Rennes</span></a>' +
+        '<a class="logo" href="index.html"><span class="logo__word">Jolies Mains</span><span class="logo__sub">Onglerie &amp; formations · Rennes</span></a>' +
         '<span></span>' +
       '</div>' +
       '<div class="container menu__body">' +
-        '<nav aria-label="Navigation principale"><ul class="menu__list">' + items + '</ul></nav>' +
+        '<nav aria-label="Menu complet"><ul class="menu__list">' + items + '</ul></nav>' +
         '<div class="menu__aside">' +
           '<div class="menu__visual"><img src="assets/img/realisations/pose-americaine-sm.webp" alt="" loading="lazy" width="525" height="700"></div>' +
           '<div class="menu__info">' +
@@ -137,32 +150,37 @@
     var hours = S.horaires.map(function (h) { return "<dt>" + h.jour + "</dt><dd>" + h.heures + "</dd>"; }).join("");
     mount.outerHTML =
       '<footer class="site-footer">' +
-        '<div class="container">' +
-          '<div class="footer__brand">' +
-            JM.monogram("footer__mark") +
-            '<p class="footer__word">Jolies Mains</p>' +
-            '<p class="footer__tag">Haute onglerie &amp; transmission — Rennes</p>' +
-          '</div>' +
-          '<div class="footer__grid">' +
-            '<div><h2 class="footer__title">La Maison</h2><ul class="footer__list">' +
-              '<li><a href="maison.html">Mon histoire</a></li><li><a href="prestations.html">Prestations</a></li>' +
-              '<li><a href="galerie.html">Galerie</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
+        '<div class="container footer-v2">' +
+          '<p class="footer-v2__giant" aria-label="Jolies Mains"><span aria-hidden="true">Jolies</span> <span aria-hidden="true">Mains</span></p>' +
+          '<div class="footer-v2__rule" aria-hidden="true"><span></span>' + JM.monogram("footer-v2__mark") + '<span></span></div>' +
+          '<div class="footer-v2__grid">' +
+            '<div class="footer-v2__intro">' +
+              '<h2 class="footer__title">Institut Jolies Mains</h2>' +
+              '<p>Institut d\'onglerie et de formation à Rennes : poses, nail art, formations de groupe et coaching privé.</p>' +
+              '<div class="btn-row">' +
+                '<a class="btn btn--champagne btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver ' + JM.icon("external") + '</a>' +
+                JM.ext(S.instagram.url, JM.icon("instagram") + '<span>' + S.instagram.compte + '</span>', "footer-v2__insta", "Instagram " + S.instagram.compte + " (nouvel onglet)") +
+              '</div>' +
+            '</div>' +
+            '<div><h2 class="footer__title">L\'institut</h2><ul class="footer__list">' +
+              '<li><a href="prestations.html">Prestations &amp; tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
+              '<li><a href="maison.html">Mon histoire</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
               '<li>' + JM.ext(S.square.carteCadeau, "Carte cadeau") + '</li>' +
             '</ul></div>' +
-            '<div><h2 class="footer__title">Transmission</h2><ul class="footer__list">' +
+            '<div><h2 class="footer__title">Se former</h2><ul class="footer__list">' +
               '<li><a href="formations.html">Formations de groupe</a></li><li><a href="coaching.html">Coaching privé</a></li>' +
               '<li><a href="boutique.html">Boutique digitale</a></li><li><a href="espace-eleve.html">Espace élève</a></li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Contact</h2><ul class="footer__list">' +
               '<li>' + S.adresse.rue + '<br>' + S.adresse.codePostal + ' ' + S.adresse.ville + '</li>' +
+              '<li>' + JM.ext(S.adresse.itineraire, "Itinéraire") + '</li>' +
               '<li><a href="' + S.telephoneLien + '">' + S.telephone + '</a></li>' +
               '<li><a href="mailto:' + S.email + '">' + S.email + '</a></li>' +
-              '<li>' + JM.ext(S.instagram.url, S.instagram.compte) + '</li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Horaires</h2><dl class="footer__hours">' + hours + '</dl></div>' +
           '</div>' +
           '<div class="footer__legal">' +
-            '<span>© ' + new Date().getFullYear() + ' Jolies Mains · Maquette de démonstration, site non définitif</span>' +
+            '<span>© ' + new Date().getFullYear() + ' Institut Jolies Mains · Maquette de démonstration, site non définitif</span>' +
             '<span class="footer__legal-links"><a href="mentions-legales.html">Mentions légales</a><a href="maquette.html">Notes de maquette</a><a href="contact.html">Contact</a></span>' +
           '</div>' +
         '</div>' +
@@ -195,7 +213,7 @@
       var y = window.scrollY;
       var solidAt = tone === "light" ? Math.min(window.innerHeight * 0.6, 420) : 24;
       header.classList.toggle("is-solid", y > solidAt);
-      var hide = y > lastY && y > 300 && !doc.body.classList.contains("is-locked");
+      var hide = false; /* V2 : l'en-tête reste visible pour garder « Réserver » à portée */
       header.classList.toggle("is-hidden", hide);
       doc.body.classList.toggle("header-visible", !hide && y > 0);
       doc.body.classList.toggle("has-scrolled", y > 160);
