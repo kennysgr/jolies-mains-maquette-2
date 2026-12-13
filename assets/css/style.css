@@ -1244,9 +1244,9 @@ body.header-visible .cat-nav { top: var(--header-h); }
 .js [data-reveal-delay="4"], .js [data-reveal-delay="4"] > * { transition-delay: 0.48s; }
 
 .js .hero-home__word, .js .hero-home__meta, .js .hero-home__cta, .js .hero-home__bottom { opacity: 0; transform: translateY(40px); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease); }
-.js .hero-home__visual { clip-path: inset(100% 0 0 0 round 0); transition: clip-path 1.6s var(--ease-in-out) 0.15s; }
+.js .hero-home__visual { clip-path: inset(100% -100px -140px -100px); transition: clip-path 1.6s var(--ease-in-out) 0.15s; }
 .js.is-loaded .hero-home__word, .js.is-loaded .hero-home__meta, .js.is-loaded .hero-home__cta, .js.is-loaded .hero-home__bottom { opacity: 1; transform: none; }
-.js.is-loaded .hero-home__visual { clip-path: inset(0 0 0 0 round 0); }
+.js.is-loaded .hero-home__visual { clip-path: inset(-100px -100px -140px -100px); }
 .js.is-loaded .hero-home__word--2 { transition-delay: 0.25s; }
 .js.is-loaded .hero-home__meta, .js.is-loaded .hero-home__cta { transition-delay: 0.6s; }
 .js.is-loaded .hero-home__bottom { transition-delay: 0.85s; }
