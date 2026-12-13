@@ -1,0 +1,62 @@
+# Institut Jolies Mains — maquette
+
+Maquette fonctionnelle du futur site de l'**Institut Jolies Mains** (prothésie ongulaire et formations, Rennes).
+Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilation, publié avec **GitHub Pages**.
+
+> Maquette de démonstration : elle n'est pas indexée par les moteurs de recherche (`noindex` et `robots.txt`).
+> Les réservations de prestations sont **réelles** (elles ouvrent Square). Tout le reste (réservation de formation, devis, boutique, espace élève) est **simulé** : rien n'est envoyé, payé ni enregistré ailleurs que dans le navigateur.
+
+## Pages
+
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Accueil |
+| `maison.html` | L'institut et l'histoire de la fondatrice |
+| `prestations.html` | Prestations et tarifs (liens de réservation Square réels) |
+| `formations.html` / `formation.html?id=…` | Formations de groupe, avec une fiche par formule |
+| `coaching.html` | Coaching privé et formulaire de devis (démo) |
+| `galerie.html` | Galerie filtrable avec visionneuse |
+| `boutique.html` | Boutique digitale (démo : panier et paiement simulés) |
+| `espace-eleve.html` | Espace élève (démo : bibliothèque, liseuse, lecteur vidéo) |
+| `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
+| `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
+
+## Modifier les contenus
+
+Tous les textes et toutes les données se modifient dans `assets/js/data/`, sans toucher au code :
+
+- `site.js` : coordonnées, horaires, liens Square / Instagram, prénom de la fondatrice ;
+- `prestations.js` : catégories, prestations, prix, durées et identifiant Square de chaque prestation ;
+- `formations.js` : formules, programmes, **tarifs (`prix`)**, **places (`places`)** et **sessions** ;
+- `faq.js` : questions et réponses (ajouter un objet `{ question, reponse }` suffit) ;
+- `galerie.js` : photos et vidéos de la galerie ;
+- `boutique.js` : produits d'exemple et contenus de l'espace élève de démonstration.
+
+Lien de réservation d'une prestation : `https://book.squareup.com/appointments/9p1neoun1b1fpg/location/L7FYDMC87MAEY/services/{IDENTIFIANT}`.
+
+## Remplacer les photos
+
+- Photos des réalisations : `assets/img/realisations/` ; chaque visuel existe en grand (`nom.webp`, 1400 px maximum) et en petit (`nom-sm.webp`, 700 px maximum). Pour remplacer une photo, gardez le même nom de fichier.
+- Les emplacements « Photo à venir » (portrait, studio, institut…) sont des blocs `placeholder` dans les pages HTML : remplacez-les par une balise `<img>`.
+- Vidéos : `assets/video/` (MP4 et image d'aperçu `-poster.webp`).
+
+## Tester en local
+
+```bash
+python3 -m http.server 8000
+```
+
+Puis ouvrir `http://localhost:8000/`.
+
+## Publier sur GitHub Pages
+
+1. Pousser le contenu de ce dossier sur la branche `main` du dépôt `jolies-mains-maquette`.
+2. Dans le dépôt : **Settings → Pages → Build and deployment → Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
+3. Après une à deux minutes, le site est en ligne à `https://<compte>.github.io/jolies-mains-maquette/`.
+
+Tous les chemins sont relatifs : le site fonctionne dans ce sous-dossier sans réglage. Seul `404.html` contient `<base href="/jolies-mains-maquette/">` ; il faudra l'adapter si le dépôt est renommé.
+
+## Crédits
+
+Polices Bodoni Moda, Cormorant Garamond et Jost (SIL Open Font License, hébergées dans `assets/fonts/`).
+Photos : visuels publiés par l'institut sur sa page de réservation, à remplacer par le futur shooting.

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact &amp; accès — Jolies Mains · Rennes</title>
+  <meta name="description" content="Jolies Mains, 37 rue de la Motte Baril, 35000 Rennes. Téléphone, e-mail, horaires et accès.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2A1C16">
+  <link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="contact" data-header="light">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <header class="page-hero page-hero--dark">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span class="breadcrumb__sep" aria-hidden="true"></span><span>Contact</span></nav>
+        <p class="eyebrow" data-reveal>Contact &amp; accès</p>
+        <h1 class="display page-hero__title" data-reveal>À <span class="italic">bientôt</span></h1>
+        <p class="lead muted" data-reveal>L'institut vous accueille à Rennes, du lundi au samedi, sur rendez-vous.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Coordonnées">
+      <div class="container contact">
+        <div>
+          <div class="contact__block" data-reveal>
+            <p class="eyebrow eyebrow--plain">Adresse</p>
+            <p class="contact__big" data-site="adresse"></p>
+            <div class="btn-row" style="margin-top:1.4rem">
+              <a class="link-arrow" data-site="itineraire" href="#" target="_blank" rel="noopener">Itinéraire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
+            </div>
+          </div>
+          <div class="contact__block" data-reveal>
+            <p class="eyebrow eyebrow--plain">Téléphone &amp; e-mail</p>
+            <p class="contact__big"><a data-site="telephone" href="#"></a></p>
+            <p class="contact__big" style="font-size:clamp(1.1rem,2vw,1.5rem);margin-top:.4rem;word-break:break-word"><a data-site="email" href="#"></a></p>
+          </div>
+          <div class="contact__block" data-reveal>
+            <p class="eyebrow eyebrow--plain">Horaires</p>
+            <div class="hours" id="hours"></div>
+          </div>
+          <div class="contact__block" data-reveal>
+            <p class="eyebrow eyebrow--plain">Réserver &amp; suivre</p>
+            <div class="btn-row">
+              <a class="btn" data-site="square" href="#" target="_blank" rel="noopener">Prendre rendez-vous
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
+              <a class="btn btn--ghost" data-site="instagram" href="#" target="_blank" rel="noopener">Instagram
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div data-reveal="img">
+          <div class="map" id="map">
+            <div class="placeholder" style="position:absolute;inset:0">
+              <div class="placeholder__inner">
+                <p class="placeholder__title">Plan d'accès</p>
+                <p class="placeholder__text">37 rue de la Motte Baril · Rennes</p>
+                <button class="btn btn--sm" type="button" id="load-map">Afficher la carte</button>
+              </div>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:1rem">La carte est fournie par Google Maps et ne se charge qu'à votre demande.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data/site.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var JM = window.JM;
+      var today = (new Date().getDay() + 6) % 7; // lundi = 0
+      document.getElementById("hours").innerHTML = JM.site.horaires.map(function (h, i) {
+        return '<div class="hours__row' + (i === today ? " is-today" : "") + (h.ferme ? " is-closed" : "") + '"><span class="hours__day">' + h.jour + '</span><span>' + h.heures + '</span></div>';
+      }).join("");
+      document.getElementById("load-map").addEventListener("click", function () {
+        var map = document.getElementById("map");
+        map.innerHTML = '<iframe src="' + JM.site.adresse.carteEmbed + '" title="Plan d\'accès à l\'institut Jolies Mains" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Notes de maquette — Jolies Mains</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2A1C16">
+  <link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="maquette" data-header="dark">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <header class="page-hero page-hero--lin">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span class="breadcrumb__sep" aria-hidden="true"></span><span>Notes de maquette</span></nav>
+        <p class="eyebrow">À lire avant la présentation</p>
+        <h1 class="h1 page-hero__title">Notes de <span class="italic">maquette</span></h1>
+        <p class="lead">Cette maquette présente le design et le fonctionnement du futur site. Voici ce qui fonctionne réellement, ce qui est simulé, et ce qui reste à fournir.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container doc" style="max-width:1000px">
+
+        <h2>Ce qui fonctionne réellement</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Fonction</th><th scope="col">Détail</th><th scope="col">Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Réservation des prestations</td><td>Chaque bouton « Réserver » ouvre la prestation correspondante sur Square (tarifs et durées relevés sur Square).</td><td><span class="badge badge--real">Réel</span></td></tr>
+              <tr><td>Carte cadeau</td><td>Lien d'achat officiel Square.</td><td><span class="badge badge--real">Réel</span></td></tr>
+              <tr><td>Appel d'information formation</td><td>Rendez-vous téléphonique gratuit réservable sur Square.</td><td><span class="badge badge--real">Réel</span></td></tr>
+              <tr><td>Instagram, téléphone, e-mail, itinéraire</td><td>Liens directs vers le compte, l'appel, l'e-mail et Google Maps.</td><td><span class="badge badge--real">Réel</span></td></tr>
+              <tr><td>Navigation, galerie, FAQ, carte</td><td>Toutes les pages, filtres, visionneuse et menus.</td><td><span class="badge badge--real">Réel</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Ce qui est simulé (démonstration)</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Fonction</th><th scope="col">Dans la maquette</th><th scope="col">Pour le site définitif</th></tr></thead>
+            <tbody>
+              <tr><td>Réservation / achat d'une formation</td><td>Parcours complet simulé, sans inscription ni paiement.</td><td>Paiement en ligne sécurisé, gestion des places, e-mails de confirmation.</td></tr>
+              <tr><td>Demande de devis coaching</td><td>Formulaire interactif, aucun envoi.</td><td>Envoi de la demande par e-mail à l'institut.</td></tr>
+              <tr><td>Boutique digitale</td><td>Produits fictifs, panier et paiement simulés.</td><td>Vente et livraison automatisées des produits digitaux.</td></tr>
+              <tr><td>Espace élève</td><td>Connexion fictive, liseuse et cours vidéo d'exemple.</td><td>Comptes clientes, accès sécurisé aux contenus achetés, vidéos protégées.</td></tr>
+              <tr><td>Instagram</td><td>Aperçu statique de visuels de l'institut.</td><td>Affichage automatique des dernières publications (API Meta ou service tiers).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Contenus à fournir par la cliente</h2>
+        <ul class="list-almond">
+          <li>Tarifs, dates des sessions et nombre de places des formations de groupe</li>
+          <li>Programme détaillé de chaque formation (les points actuels proviennent de sa vidéo de présentation)</li>
+          <li>Prénom à afficher, formations suivies et certifications</li>
+          <li>Logo éventuel (un logotype typographique est proposé dans la maquette)</li>
+          <li>Photos et vidéos professionnelles (les visuels actuels proviennent de sa page Square)</li>
+          <li>Confirmation de l'affichage du spray tan et de l'offre de Noël</li>
+          <li>Zone et frais de déplacement pour les coachings privés</li>
+          <li>Informations légales (statut, SIRET, responsable de publication)</li>
+        </ul>
+
+        <h2>À étudier pour le devis du site définitif</h2>
+        <ul class="list-almond">
+          <li>Paiements en ligne et gestion des inscriptions aux formations</li>
+          <li>Comptes clientes et accès aux formations achetées</li>
+          <li>Hébergement sécurisé des vidéos</li>
+          <li>Vente et livraison automatisées des produits digitaux</li>
+          <li>Administration des contenus (modification des tarifs, dates, photos, FAQ)</li>
+          <li>Flux Instagram automatique, nom de domaine, services externes et leurs coûts</li>
+        </ul>
+
+        <h2>Sources des contenus</h2>
+        <p>Prestations, tarifs, durées, coordonnées et horaires : page de réservation Square de l'institut. Texte « Mon histoire » : texte officiel transmis par la cliente. Formations : vidéo de présentation de la cliente et durées Square.</p>
+
+        <div class="btn-row" style="margin-top:3rem">
+          <a class="btn" href="index.html">Retour à l'accueil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data/site.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
