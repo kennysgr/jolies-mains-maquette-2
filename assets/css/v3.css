@@ -490,7 +490,8 @@ body { background: var(--ivoire); color: var(--choc); }
   .sphere--1 { right: -22%; top: 12%; }
   .sphere--2 { left: auto; right: 4%; top: 49%; }
   .sphere--3 { left: -16%; top: 30%; bottom: auto; }
-  .sphere--4 { right: 12%; top: 5%; }
+  .sphere--4 { display: none; }
+  .hero3__quick { display: none; }
   .sphere--5 { right: -6%; bottom: 12%; }
   .works3__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .w-tile--1, .w-tile--6 { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1 / 1; }
@@ -521,6 +522,7 @@ body { background: var(--ivoire); color: var(--choc); }
   .header-cta__more { display: none; }
 }
 @media (max-width: 420px) {
+  .hero3 .btn--xl { letter-spacing: 0.1em; padding-inline: 1.1rem; }
   .site-header .logo-mark { width: 118px; }
   .header-cta { padding-inline: 1rem; }
   .menu__link { font-size: clamp(1.4rem, 7.2vw, 1.75rem); }
