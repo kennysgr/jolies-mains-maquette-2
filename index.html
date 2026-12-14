@@ -3,235 +3,265 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jolies Mains — Haute onglerie &amp; transmission · Rennes</title>
-  <meta name="description" content="Jolies Mains, institut de prothésie ongulaire à Rennes : poses, nail art, formations professionnelles et coachings privés.">
+  <title>Jolies Mains Institut — Onglerie &amp; formations · Rennes</title>
+  <meta name="description" content="Jolies Mains Institut, l'institut d'onglerie et de formation de Jade à Rennes : poses, nail art, formations de groupe et coaching privé. Réservation en ligne sur Square.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#2A1C16">
+  <meta name="theme-color" content="#F6F1E9">
   <link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/realisations/pose-americaine.webp" as="image">
+  <link rel="preload" href="assets/img/jade/amande-bordeaux-noeuds-argent.webp" as="image">
+  <link rel="preload" href="assets/img/ui/logo-jolies-mains.png" as="image">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/v2.css">
+  <link rel="stylesheet" href="assets/css/v3.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body data-page="accueil" data-header="light">
+<body data-page="accueil" data-header="dark">
   <a class="skip-link" href="#main">Aller au contenu</a>
   <div id="site-header"></div>
 
   <main id="main">
 
-    <!-- 1. OUVERTURE : qui est Jolies Mains + choix du profil ------------ -->
-    <section class="hero-v2" aria-labelledby="hero-title">
-      <div class="container hero-v2__grid">
-        <div class="hero-v2__text">
-          <p class="eyebrow hero-v2__eyebrow">Institut d'onglerie &amp; formations · Rennes</p>
-          <h1 class="hero-v2__title" id="hero-title">Jolies <span class="italic">Mains</span></h1>
-          <p class="hero-v2__lead">Poses, nail art, formations et coaching privé, par une prothésiste ongulaire passionnée depuis ses 16&nbsp;ans. L'institut vous accueille à Rennes depuis 2023.</p>
+    <!-- OUVERTURE : logo gravé, plaque de verre, photo ---------------------- -->
+    <section class="hero3" id="hero" aria-labelledby="hero-title">
+      <div class="hero3__light" aria-hidden="true"></div>
+      <div class="hero3__spheres" aria-hidden="true">
+        <span class="sphere sphere--gold sphere--1" data-depth="-0.18"></span>
+        <span class="sphere sphere--amber sphere--2" data-depth="0.12"></span>
+        <span class="sphere sphere--amber sphere--3" data-depth="-0.08"></span>
+        <span class="sphere sphere--gold sphere--4" data-depth="0.22"></span>
+        <span class="sphere sphere--amber sphere--5" data-depth="-0.3"></span>
+      </div>
 
-          <div class="profile" data-profile>
-            <p class="profile__label" id="profile-label">Vous êtes…</p>
-            <div class="profile__switch" role="group" aria-labelledby="profile-label" data-active="cliente">
-              <span class="profile__thumb" aria-hidden="true"></span>
-              <button type="button" class="profile__opt" data-profile-btn="cliente" aria-pressed="true" aria-controls="profile-cliente">Je suis cliente</button>
-              <button type="button" class="profile__opt" data-profile-btn="eleve" aria-pressed="false" aria-controls="profile-eleve">Je veux me former</button>
+      <div class="container hero3__grid">
+        <figure class="hero3__photo" data-depth="0.07">
+          <img src="assets/img/jade/amande-bordeaux-noeuds-argent.webp" width="1171" height="1434" fetchpriority="high" decoding="async"
+               alt="Pose amande réalisée à l'institut : french lie-de-vin, strass et nœuds argentés, mains posées sur un pull crème">
+        </figure>
+
+        <div class="hero3__brand">
+          <h1 class="hero3__logo" id="hero-title">
+            <span class="sr-only">Jolies Mains Institut — onglerie et formations à Rennes</span>
+            <span class="engrave" aria-hidden="true">
+              <svg class="engrave__svg" viewBox="0 0 1728 372" focusable="false">
+                <defs>
+                  <filter id="jm-engrave" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
+                    <feFlood flood-color="#E3D6C3" result="tone"/>
+                    <feComposite in="tone" in2="SourceAlpha" operator="in" result="fill"/>
+                    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+                    <feOffset in="inv" dx="7" dy="9" result="invA"/>
+                    <feGaussianBlur in="invA" stdDeviation="5" result="invAB"/>
+                    <feComposite in="invAB" in2="SourceAlpha" operator="in" result="shadeA"/>
+                    <feFlood flood-color="#4E3A2D" flood-opacity="0.62"/>
+                    <feComposite in2="shadeA" operator="in" result="shade"/>
+                    <feOffset in="inv" dx="-4" dy="-5" result="invB"/>
+                    <feGaussianBlur in="invB" stdDeviation="2" result="invBB"/>
+                    <feComposite in="invBB" in2="SourceAlpha" operator="in" result="glowA"/>
+                    <feFlood flood-color="#FFFFFF" flood-opacity="0.75"/>
+                    <feComposite in2="glowA" operator="in" result="glow"/>
+                    <feOffset in="SourceAlpha" dx="3" dy="4" result="rimO"/>
+                    <feComposite in="rimO" in2="SourceAlpha" operator="out" result="rimA"/>
+                    <feGaussianBlur in="rimA" stdDeviation="1.4" result="rimB"/>
+                    <feFlood flood-color="#FFFFFF" flood-opacity="0.95"/>
+                    <feComposite in2="rimB" operator="in" result="rim"/>
+                    <feOffset in="SourceAlpha" dx="-2.5" dy="-3" result="lipO"/>
+                    <feComposite in="lipO" in2="SourceAlpha" operator="out" result="lipA"/>
+                    <feGaussianBlur in="lipA" stdDeviation="1.6" result="lipB"/>
+                    <feFlood flood-color="#7A6250" flood-opacity="0.38"/>
+                    <feComposite in2="lipB" operator="in" result="lip"/>
+                    <feMerge><feMergeNode in="rim"/><feMergeNode in="lip"/><feMergeNode in="fill"/><feMergeNode in="shade"/><feMergeNode in="glow"/></feMerge>
+                  </filter>
+                </defs>
+                <image href="assets/img/ui/logo-jolies-mains.png" width="1728" height="372" filter="url(#jm-engrave)"/>
+              </svg>
+              <span class="engrave__glint"></span>
+            </span>
+          </h1>
+
+          <div class="glass hero3__glass" data-depth="-0.05">
+            <span class="glass__sheen" aria-hidden="true"></span>
+            <p class="hero3__eyebrow">Institut d'onglerie &amp; formations · Rennes</p>
+            <p class="hero3__lead">Poses, nail art, formations et coaching privé, par <strong>Jade</strong>, prothésiste ongulaire passionnée depuis ses 16 ans.</p>
+            <div class="hero3__ctas">
+              <a class="btn btn--bordeaux btn--xl" data-site="square" href="#" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver sur Square
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
+              <a class="btn btn--glass btn--xl" href="prestations.html">Prestations et tarifs</a>
             </div>
-            <div class="profile__panels" aria-live="polite">
-              <div class="profile__panel" id="profile-cliente" data-profile-panel="cliente">
-                <div class="btn-row">
-                  <a class="btn btn--champagne" data-site="square" href="#" target="_blank" rel="noopener" aria-label="Réserver ma prestation sur Square (nouvel onglet)">Réserver ma prestation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
-                  <a class="btn btn--ghost-light" href="prestations.html">Voir les prestations</a>
-                </div>
-                <p class="profile__note">Réservation en ligne sécurisée sur Square, avec le tarif de chaque prestation.</p>
-              </div>
-              <div class="profile__panel" id="profile-eleve" data-profile-panel="eleve" hidden>
-                <div class="btn-row">
-                  <a class="btn btn--champagne" href="formations.html">Découvrir les formations <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
-                  <a class="btn btn--ghost-light" href="coaching.html">Coaching privé</a>
-                </div>
-                <p class="profile__note">Formations en petit comité à l'institut · appel d'information gratuit.</p>
-              </div>
-            </div>
+            <ul class="hero3__quick">
+              <li><a href="galerie.html">Voir les réalisations <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a></li>
+              <li><a href="formations.html">Se former <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a></li>
+            </ul>
           </div>
         </div>
-
-        <figure class="hero-v2__visual">
-          <div class="hero-v2__frame"><img src="assets/img/realisations/pose-americaine.webp" alt="Pose américaine en amande nude, mains posées sur une veste bordeaux" width="1050" height="1400" fetchpriority="high"></div>
-          <figcaption class="hero-v2__caption"><span>Réalisation de l'institut</span>Pose américaine · Gel X</figcaption>
-        </figure>
       </div>
-      <div class="container hero-v2__bar">
-        <p><span class="hero-v2__bar-label">Adresse</span><span><span data-site="rue"></span>, Rennes</span></p>
-        <p><span class="hero-v2__bar-label">Horaires</span><span data-site="horaires"></span></p>
-        <p><span class="hero-v2__bar-label">Téléphone</span><a data-site="telephone" href="#"></a></p>
+
+      <div class="container hero3__bar">
+        <p><span class="hero3__bar-label">Adresse</span><span><span data-site="rue"></span>, Rennes</span></p>
+        <p><span class="hero3__bar-label">Horaires</span><span data-site="horaires"></span></p>
+        <p><span class="hero3__bar-label">Téléphone</span><a data-site="telephone" href="#"></a></p>
       </div>
     </section>
 
-    <!-- 2. LES CLASSEURS : tous les univers en un regard ----------------- -->
-    <section class="section section--tight" aria-labelledby="folders-title">
+    <!-- QUATRE PARCOURS ------------------------------------------------------ -->
+    <section class="section section--tight paths" aria-labelledby="paths-title">
       <div class="container">
-        <div class="sec-head-v2" data-reveal>
-          <p class="eyebrow">N°01 — L'univers</p>
-          <h2 class="h2" id="folders-title">Tout Jolies Mains, <span class="italic">en un regard</span></h2>
-          <p class="sec-head-v2__hint">Survolez ou sélectionnez un classeur, puis cliquez pour ouvrir la page.</p>
+        <div class="sec-head3">
+          <p class="eyebrow">Bienvenue</p>
+          <h2 class="h2" id="paths-title">Que souhaitez-vous <span class="italic">faire&nbsp;?</span></h2>
         </div>
-        <ul class="folders" data-folders data-reveal>
-          <li class="folder is-active">
-            <a class="folder__link" href="prestations.html">
-              <span class="folder__media"><img src="assets/img/realisations/semi-permanent-bordeaux-sm.webp" alt="Semi-permanent bordeaux sur ongles courts" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">01</span><span class="folder__name">Prestations</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">L'onglerie</span>
-                <span class="folder__title">Prestations &amp; tarifs</span>
-                <span class="folder__text">Poses, manucures, déposes et nail art, avec la réservation en ligne sur Square.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
+        <ul class="paths__grid">
+          <li>
+            <a class="path path--book" data-site="square" href="#" target="_blank" rel="noopener">
+              <span class="path__num">01</span>
+              <span class="path__title">Réserver sur Square</span>
+              <span class="path__text">Choisissez votre prestation et votre créneau en ligne.</span>
+              <span class="path__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></span>
+              <span class="sr-only">(nouvel onglet)</span>
             </a>
           </li>
-          <li class="folder">
-            <a class="folder__link" href="formations.html">
-              <span class="folder__media"><img src="assets/img/realisations/formation-atelier-sm.webp" alt="La formatrice accompagne une élève pendant une formation à l'institut" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">02</span><span class="folder__name">Formations</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">Transmission</span>
-                <span class="folder__title">Formations de groupe</span>
-                <span class="folder__text">Débutante ou perfectionnement : des formations en petit comité, à l'institut.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
+          <li>
+            <a class="path" href="prestations.html">
+              <span class="path__num">02</span>
+              <span class="path__title">Prestations et tarifs</span>
+              <span class="path__text" id="path-price">Noms, prix et durées, en un coup d'œil.</span>
+              <span class="path__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
             </a>
           </li>
-          <li class="folder">
-            <a class="folder__link" href="coaching.html">
-              <span class="folder__media"><img src="assets/img/realisations/pose-chablon-sm.webp" alt="Pose chablon réalisée avec des gants noirs" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">03</span><span class="folder__name">Coaching privé</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">Sur mesure</span>
-                <span class="folder__title">Coaching privé</span>
-                <span class="folder__text">Une formation individuelle construite ensemble, à la journée et sur devis.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
+          <li>
+            <a class="path" href="galerie.html">
+              <span class="path__num">03</span>
+              <span class="path__title">Voir les réalisations</span>
+              <span class="path__text" id="path-count">Toutes les poses et nail arts de l'institut.</span>
+              <span class="path__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
             </a>
           </li>
-          <li class="folder">
-            <a class="folder__link" href="galerie.html">
-              <span class="folder__media"><img src="assets/img/realisations/nail-art-sm.webp" alt="Nail art graphique noir et vert sur ongles amande" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">04</span><span class="folder__name">Galerie</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">Réalisations</span>
-                <span class="folder__title">La galerie</span>
-                <span class="folder__text">Poses, ongles naturels sublimés, nail art et techniques réalisés à l'institut.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
-            </a>
-          </li>
-          <li class="folder">
-            <a class="folder__link" href="maison.html">
-              <span class="folder__media"><img src="assets/img/realisations/gainage-sm.webp" alt="Mains aux ongles nude posées sur un fauteuil blanc" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">05</span><span class="folder__name">L'institut</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">Mon histoire</span>
-                <span class="folder__title">L'institut</span>
-                <span class="folder__text">De la passion née à 16 ans à l'ouverture de l'institut, à Rennes.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
-            </a>
-          </li>
-          <li class="folder">
-            <a class="folder__link" href="boutique.html">
-              <span class="folder__media"><img src="assets/img/realisations/rendez-vous-telephonique-sm.webp" alt="Femme au téléphone, tablette posée sur les genoux" loading="lazy" decoding="async"></span>
-              <span class="folder__tab" aria-hidden="true"><span class="folder__num">06</span><span class="folder__name">Boutique digitale</span></span>
-              <span class="folder__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              <span class="folder__content">
-                <span class="folder__kicker">Prochainement</span>
-                <span class="folder__title">Boutique digitale</span>
-                <span class="folder__text">eBooks et formations en ligne : un aperçu du futur espace, en démonstration.</span>
-                <span class="folder__cta">Découvrir <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-              </span>
+          <li>
+            <a class="path" href="formations.html">
+              <span class="path__num">04</span>
+              <span class="path__title">Se former</span>
+              <span class="path__text">Formations de groupe ou coaching privé sur mesure.</span>
+              <span class="path__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
             </a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. L'ESSENTIEL : cartes prestations, formations, repères --------- -->
-    <section class="section section--tight theme-lin" aria-labelledby="bento-title">
+    <!-- RÉALISATIONS À LA UNE (les photos chevauchent la section suivante) ---- -->
+    <section class="section works3" aria-labelledby="works-title">
       <div class="container">
-        <div class="sec-head-v2" data-reveal>
-          <p class="eyebrow">N°02 — L'essentiel</p>
-          <h2 class="h2" id="bento-title">Une maison, <span class="italic">deux <span class="nowrap">savoir-faire</span></span></h2>
-        </div>
-        <div class="bento-v2">
-          <a class="bcard bcard--photo bento-v2__a" href="prestations.html" data-reveal>
-            <span class="bcard__media"><img src="assets/img/realisations/semi-permanent-renforce-sm.webp" alt="Semi-permanent renforcé nude sur ongles amande" loading="lazy" decoding="async"></span>
-            <span class="bcard__body">
-              <span class="bcard__kicker">L'onglerie</span>
-              <span class="bcard__title">La pose, <em>dans le détail</em></span>
-              <span class="bcard__text">Pose américaine (Gel X), gainage, chablon, semi-permanent, manucures et nail art : chaque prestation affiche sa durée et son tarif, et se réserve en ligne.</span>
-              <span class="bcard__foot"><span class="bcard__price" id="bento-price"></span><span class="link-arrow">Prestations &amp; tarifs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span></span>
-            </span>
-          </a>
-          <div class="bcard bcard--bordeaux bento-v2__b" data-reveal data-reveal-delay="1">
-            <span class="bcard__kicker">Transmission</span>
-            <p class="bcard__quote">« Il n'y a pas de profil type pour venir te former avec moi. Le plus important, ça va être ton envie d'apprendre, d'évoluer. »</p>
-            <p class="bcard__text">Formations débutante et perfectionnement en petit comité, ou coaching privé sur mesure.</p>
-            <div class="btn-row">
-              <a class="btn btn--light btn--sm" href="formations.html">Les formations</a>
-              <a class="btn btn--ghost-light btn--sm" href="coaching.html">Coaching privé</a>
-            </div>
+        <div class="works3__head">
+          <div class="sec-head3">
+            <p class="eyebrow">Réalisations</p>
+            <h2 class="h2" id="works-title">Le travail de Jade, <span class="italic nowrap">en grand</span></h2>
           </div>
-          <a class="bcard bcard--date bento-v2__c" href="maison.html" data-reveal data-reveal-delay="1">
-            <span class="bcard__num">Mars <em>2023</em></span>
-            <span class="bcard__text">Lancement de Jolies Mains, depuis un studio de 18&nbsp;m², sans plan B.</span>
-            <span class="link-arrow">Lire mon histoire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-          </a>
-          <a class="bcard bcard--date bcard--dark bento-v2__d" href="contact.html" data-reveal data-reveal-delay="2">
-            <span class="bcard__num">Nov. <em>2023</em></span>
-            <span class="bcard__text">Ouverture de l'institut, à Rennes.</span>
-            <span class="link-arrow">Nous trouver <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
-          </a>
+          <a class="btn btn--ghost" href="galerie.html" id="works-all">Voir toutes les réalisations</a>
+        </div>
+        <div class="works3__grid" id="works-grid"></div>
+        <p class="works3__hint">Touchez une photo pour l'ouvrir en grand.</p>
+      </div>
+    </section>
+
+    <!-- PRESTATIONS ET TARIFS (chocolat) ------------------------------------- -->
+    <section class="section theme-choc prices3" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="prices3__head">
+          <div class="sec-head3">
+            <p class="eyebrow">Prestations et tarifs</p>
+            <h2 class="h2" id="prices-title">Choisissez, <span class="italic">réservez</span></h2>
+            <p class="sec-head3__text">Tarifs et durées tels qu'affichés sur Square. Chaque bouton ouvre directement la prestation.</p>
+          </div>
+        </div>
+        <ul class="price-list" id="price-list"></ul>
+        <div class="btn-row prices3__more">
+          <a class="btn btn--light" href="prestations.html">Toutes les prestations et tarifs</a>
+          <a class="btn btn--ghost-light" data-site="square" href="#" target="_blank" rel="noopener">Réserver sur Square
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- 4. RÉALISATIONS & CONTACT --------------------------------------- -->
-    <section class="section section--tight" aria-labelledby="visit-title">
-      <div class="container visit">
-        <div class="visit__gallery" data-reveal>
-          <p class="eyebrow">N°03 — Réalisations</p>
-          <h2 class="h2" id="visit-title">Le travail, <span class="italic">en images</span></h2>
-          <div class="visit__mosaic">
-            <a href="galerie.html#poses" class="visit__tile"><img src="assets/img/realisations/capsules-gel-chrome-sm.webp" alt="Ongles longs en amande, finition chrome nacrée" loading="lazy" decoding="async"><span>Chrome</span></a>
-            <a href="galerie.html#nailart" class="visit__tile"><img src="assets/img/realisations/remplissage-french-sm.webp" alt="French manucure sur ongles amande" loading="lazy" decoding="async"><span>French</span></a>
-            <a href="galerie.html#naturel" class="visit__tile"><img src="assets/img/realisations/depose-gel-sm.webp" alt="Ongles naturels rose transparent" loading="lazy" decoding="async"><span>Naturel</span></a>
-            <a href="galerie.html#video" class="visit__tile"><img src="assets/img/realisations/semi-permanent-bordeaux-sm.webp" alt="Semi-permanent bordeaux" loading="lazy" decoding="async"><span>Vidéos</span></a>
-          </div>
-          <div class="btn-row">
-            <a class="btn" href="galerie.html">Voir la galerie</a>
-            <a class="btn btn--ghost" data-site="instagram" href="#" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
-          </div>
+    <!-- SE FORMER : groupe ou coaching --------------------------------------- -->
+    <section class="section learn3" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="sec-head3">
+          <p class="eyebrow">Se former</p>
+          <h2 class="h2" id="learn-title">Deux façons <span class="italic">d'apprendre</span></h2>
+          <p class="sec-head3__text">« Il n'y a pas de profil type pour venir te former avec moi. Le plus important, ça va être ton envie d'apprendre, d'évoluer. »</p>
         </div>
-        <aside class="visit__card theme-deep" aria-labelledby="visit-card-title" data-reveal data-reveal-delay="1">
-          <p class="eyebrow">Nous rendre visite</p>
-          <h3 class="visit__card-title" id="visit-card-title">L'institut, <span class="italic">à Rennes</span></h3>
-          <dl class="visit__list">
-            <div><dt>Adresse</dt><dd><span data-site="adresse"></span><br><a class="link-underline" data-site="itineraire" href="#" target="_blank" rel="noopener">Itinéraire</a></dd></div>
-            <div><dt>Contact</dt><dd><a data-site="telephone" href="#"></a><br><a data-site="email" href="#"></a></dd></div>
-            <div><dt>Horaires</dt><dd data-site="horaires"></dd></div>
+        <div class="learn3__grid">
+          <article class="learn-card glass glass--solid">
+            <span class="glass__sheen" aria-hidden="true"></span>
+            <p class="learn-card__kicker">En groupe · à l'institut</p>
+            <h3 class="learn-card__title">Formations de groupe</h3>
+            <ul class="learn-card__list" id="learn-list"></ul>
+            <a class="btn" href="formations.html">Voir les formations</a>
+          </article>
+          <article class="learn-card learn-card--deep">
+            <p class="learn-card__kicker">Individuel · sur mesure</p>
+            <h3 class="learn-card__title">Coaching privé</h3>
+            <p class="learn-card__text">Une formation individuelle, 100 % sur mesure, construite autour de vos objectifs.</p>
+            <p class="learn-card__price"><span>Tarif</span><strong>Sur devis</strong><span>facturé à la journée</span></p>
+            <a class="btn btn--light" href="coaching.html">Découvrir le coaching</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'INSTITUT / JADE ---------------------------------------------------- -->
+    <section class="section theme-lin story3" aria-labelledby="story-title">
+      <div class="container story3__grid">
+        <figure class="story3__photo">
+          <img src="assets/img/jade/amande-fleurs-chocolat-or-sm.webp" width="640" height="784" loading="lazy" decoding="async"
+               alt="Pose amande réalisée à l'institut : fleurs chocolat et reliefs dorés">
+        </figure>
+        <div class="story3__text">
+          <p class="eyebrow">L'institut</p>
+          <h2 class="h2" id="story-title">Une passion née <span class="italic nowrap">à 16 ans</span></h2>
+          <p class="lead">Une passion née à 16 ans, un lancement sans plan B, un institut ouvert six mois plus tard : l'histoire de Jolies Mains, racontée par Jade.</p>
+          <dl class="story3__facts">
+            <div><dt>Mars 2023</dt><dd>Lancement de Jolies Mains, depuis un studio de 18 m².</dd></div>
+            <div><dt>Nov. 2023</dt><dd>Ouverture de l'institut, à Rennes.</dd></div>
           </dl>
-          <div class="btn-row">
-            <a class="btn btn--champagne" data-site="square" href="#" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
+          <a class="btn btn--ghost" href="maison.html">Lire l'histoire de l'institut</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -------------------------------------------------------------- -->
+    <section class="section section--tight reviews3" aria-labelledby="reviews-title">
+      <div class="container reviews3__inner">
+        <div class="sec-head3">
+          <p class="eyebrow">Avis clientes</p>
+          <h2 class="h2" id="reviews-title">Elles en <span class="italic">parlent</span></h2>
+        </div>
+        <div class="reviews3__slot glass glass--solid">
+          <span class="badge badge--todo">À fournir</span>
+          <p>Emplacement prévu pour les avis de vos clientes (Google ou Square). Aucun avis n'a été transmis pour la maquette : aucun n'a donc été rédigé ni inventé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITE ------------------------------------------------------------ -->
+    <section class="section theme-choc visit3" aria-labelledby="visit-title">
+      <div class="container visit3__grid">
+        <div>
+          <p class="eyebrow">Venir à l'institut</p>
+          <h2 class="h2" id="visit-title">À très vite <span class="italic nowrap">à Rennes</span></h2>
+          <div class="btn-row visit3__ctas">
+            <a class="btn btn--bordeaux" data-site="square" href="#" target="_blank" rel="noopener">Réserver sur Square
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 2.5H2.5v11h11V10M9 2.5h4.5V7M13.5 2.5 7 9"/></svg></a>
             <a class="btn btn--ghost-light" href="contact.html">Contact</a>
           </div>
-        </aside>
+        </div>
+        <dl class="visit3__info">
+          <div><dt>Adresse</dt><dd><span data-site="adresse"></span><br><a class="link-underline" data-site="itineraire" href="#" target="_blank" rel="noopener">Itinéraire</a></dd></div>
+          <div><dt>Horaires</dt><dd data-site="horaires"></dd></div>
+          <div><dt>Contact</dt><dd><a data-site="telephone" href="#"></a><br><a data-site="email" href="#"></a></dd></div>
+        </dl>
       </div>
     </section>
-
   </main>
 
   <div id="site-footer"></div>
@@ -240,8 +270,8 @@
   <script src="assets/js/data/prestations.js"></script>
   <script src="assets/js/data/formations.js"></script>
   <script src="assets/js/data/galerie.js"></script>
-  <script src="assets/js/data/boutique.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/viewer.js"></script>
   <script src="assets/js/pages/accueil.js"></script>
 </body>
 </html>

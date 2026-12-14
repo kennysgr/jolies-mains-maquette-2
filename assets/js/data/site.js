@@ -14,7 +14,7 @@ JM.site = {
 
   // À compléter : prénom de la fondatrice tel qu'elle souhaite l'afficher.
   // Laisser vide ("") tant qu'il n'est pas communiqué.
-  fondatrice: "",
+  fondatrice: "Jade",
 
   adresse: {
     rue: "37 rue de la Motte Baril",
