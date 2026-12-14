@@ -30,6 +30,15 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 - FAQ avec recherche et filtres par catégorie.
 - Point de restauration de la V1 : branche `v1-stable` du dépôt.
 
+## Version 3 — nouvelle direction artistique
+
+- Styles V3 dans `assets/css/v3.css`, chargé après `v2.css` sur toutes les pages (le retirer rétablit l'apparence V2).
+- Palette : ivoire dominant, chocolat pour les sections de profondeur, bordeaux lie-de-vin pour la réservation, taupe pour les transitions.
+- Logo officiel « JOLIES MAINS INSTITUT » détouré (`assets/img/ui/logo-jolies-mains.png`), affiché gravé ton sur ton sur l'accueil (filtre SVG), révélé par une lumière rasante à l'ouverture.
+- Plaque de verre translucide sur l'accueil, sphères ambre et or, parallaxe légère, reflets sur les boutons ; tout est coupé en mode « réduire les animations ».
+- Menu en verre fumé, visionneuse photo commune (`assets/js/viewer.js`) : ouverture depuis la vignette, balayage sur téléphone, glisser vers le bas pour fermer.
+- Point de restauration de la V2 : branche `v2-stable` du dépôt.
+
 ## Modifier les contenus
 
 Tous les textes et toutes les données se modifient dans `assets/js/data/`, sans toucher au code :
@@ -45,7 +54,8 @@ Lien de réservation d'une prestation : `https://book.squareup.com/appointments/
 
 ## Remplacer les photos
 
-- Photos des réalisations : `assets/img/realisations/` ; chaque visuel existe en grand (`nom.webp`, 1400 px maximum) et en petit (`nom-sm.webp`, 700 px maximum). Pour remplacer une photo, gardez le même nom de fichier.
+- Photos envoyées par Jade : `assets/img/jade/` (grand `nom.webp` et petit `nom-sm.webp`, 640 px). Pour ajouter un nouvel envoi, déposez les deux fichiers puis ajoutez une entrée dans `assets/js/data/galerie.js` avec `dossier: "jade"` : la photo apparaît automatiquement dans la galerie. Les photos déjà présentes sont conservées.
+- Photos publiées sur Square : `assets/img/realisations/` ; chaque visuel existe en grand (`nom.webp`, 1400 px maximum) et en petit (`nom-sm.webp`, 700 px maximum). Pour remplacer une photo, gardez le même nom de fichier.
 - Les emplacements « Photo à venir » (portrait, studio, institut…) sont des blocs `placeholder` dans les pages HTML : remplacez-les par une balise `<img>`.
 - Vidéos : `assets/video/` (MP4 et image d'aperçu `-poster.webp`).
 

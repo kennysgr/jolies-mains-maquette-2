@@ -206,6 +206,10 @@ body { background: var(--ivoire); color: var(--choc); }
 @keyframes btnSheen { 0% { transform: translateX(-120%) skewX(-18deg); opacity: 1; } 100% { transform: translateX(520%) skewX(-18deg); opacity: 0; } }
 .btn--bordeaux { --btn-bg: var(--bordeaux); --btn-fg: var(--ivoire); --btn-border: var(--bordeaux); --btn-hover: var(--choc); color: var(--ivoire); }
 .btn--bordeaux:hover { color: var(--ivoire); }
+/* Tous les boutons qui mènent à Square (réservation) prennent le bordeaux lie-de-vin */
+.btn[data-site="square"]:not(.btn--ghost-light):not(.btn--glass), a.btn[href*="squareup.com"]:not(.btn--ghost-light):not(.btn--glass) {
+  --btn-bg: var(--bordeaux); --btn-fg: var(--ivoire); --btn-border: var(--bordeaux); --btn-hover: var(--choc); color: var(--ivoire);
+}
 .btn--glass {
   --btn-bg: rgba(255, 252, 247, 0.55); --btn-fg: var(--choc); --btn-border: rgba(255, 255, 255, 0.9); --btn-hover: var(--choc);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -327,8 +331,8 @@ body { background: var(--ivoire); color: var(--choc); }
 .w-tile { position: relative; display: block; overflow: hidden; border-radius: 18px; aspect-ratio: 4 / 5; cursor: zoom-in; background: var(--sable); box-shadow: 0 30px 50px -34px rgba(59, 40, 32, 0.6); }
 .w-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .w-tile:hover img { transform: scale(1.05); }
-.w-tile--1, .w-tile--6 { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.w-tile--6 { grid-column: 3 / span 2; }
+.w-tile--1, .w-tile--6 { grid-column: span 2; grid-row: span 2; aspect-ratio: 4 / 5; }
+.w-tile--6 { grid-column: 3 / span 2; grid-row: 3 / span 2; }
 .w-tile--1 img, .w-tile--6 img, .g-grid .g-item--big img { position: absolute; inset: 0; }
 .w-tile__cap {
   position: absolute; left: 0.8rem; bottom: 0.8rem; padding: 0.45rem 0.8rem; border-radius: 999px;
@@ -432,7 +436,7 @@ body { background: var(--ivoire); color: var(--choc); }
 /* 9. GALERIE & VISIONNEUSE ------------------------------------------------ */
 .g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: clamp(0.5rem, 1.2vw, 1rem); columns: auto; }
 .g-grid .g-item { margin: 0; aspect-ratio: 4 / 5; border-radius: 16px; background: var(--sable); }
-.g-grid .g-item--big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.g-grid .g-item--big { grid-column: span 2; grid-row: span 2; aspect-ratio: 4 / 5; }
 .g-grid .g-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s var(--ease), transform 1.3s var(--ease); }
 .g-grid .g-item.is-loaded img { opacity: 1; }
 .g-item__cap { border-radius: 0 0 16px 16px; }
@@ -489,14 +493,16 @@ body { background: var(--ivoire); color: var(--choc); }
   .sphere--4 { right: 12%; top: 5%; }
   .sphere--5 { right: -6%; bottom: 12%; }
   .works3__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .w-tile--6 { grid-column: span 2; }
-  .works3__hint { display: block; font-size: 0.82rem; color: var(--taupe); margin-top: 0.8rem; position: relative; z-index: 2; }
+  .w-tile--1, .w-tile--6 { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1 / 1; }
+  .works3__hint { display: block; font-size: 0.82rem; color: var(--taupe); margin: -0.6rem 0 0.9rem; position: relative; z-index: 2; }
   .lightbox__hint { display: block; }
   .lightbox__nav { display: none; }
   .lightbox__stage { padding: 0 0.8rem; }
   .menu__panel { width: 100%; border-left: 0; }
 }
 @media (max-width: 640px) {
+  .g-grid .g-item--big { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1 / 1; }
+  .btn { letter-spacing: 0.14em; }
   .paths__grid { grid-template-columns: 1fr; gap: 0.6rem; }
   .path { min-height: 0; grid-template-rows: auto auto auto; padding: 1.2rem 4.4rem 1.2rem 1.2rem; }
   .path__go { top: 50%; transform: translateY(-50%); }
