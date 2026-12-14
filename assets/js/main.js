@@ -57,16 +57,15 @@
   /* ------------------------------------------------------------------ */
   var NAV = [
     { id: "accueil", label: "Accueil", href: "index.html" },
-    { id: "maison", label: "L'institut", href: "maison.html" },
-    { id: "prestations", label: "Prestations", href: "prestations.html" },
+    { id: "prestations", label: "Prestations et tarifs", href: "prestations.html" },
+    { id: "galerie", label: "Galerie", href: "galerie.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
     { id: "coaching", label: "Coaching privé", href: "coaching.html" },
-    { id: "galerie", label: "Galerie", href: "galerie.html" },
-    { id: "boutique", label: "Boutique digitale", href: "boutique.html" },
-    { id: "faq", label: "Questions fréquentes", href: "faq.html" },
-    { id: "contact", label: "Contact", href: "contact.html" }
-  ];
-  var page = doc.body.getAttribute("data-page") || "";
+    { id: "maison", label: "L'institut", href: "maison.html" },
+    { id: "faq", label: "FAQ", href: "faq.html" },
+    { id: "contact", label: "Contact", href: "contact.html" },
+    { id: "boutique", label: "Boutique digitale", href: "boutique.html" }
+  ];  var page = doc.body.getAttribute("data-page") || "";
   var tone = doc.body.getAttribute("data-header") || "dark";
   var S = JM.site;
 
@@ -74,14 +73,14 @@
 
   /* Barre principale : les rubriques essentielles, en mots simples */
   var BAR = [
-    { id: "prestations", label: "Prestations", href: "prestations.html" },
-    { id: "formations", label: "Formations", href: "formations.html" },
-    { id: "coaching", label: "Coaching", href: "coaching.html" },
+    { id: "prestations", label: "Prestations et tarifs", href: "prestations.html" },
     { id: "galerie", label: "Galerie", href: "galerie.html" },
+    { id: "formations", label: "Formations", href: "formations.html" },
+    { id: "coaching", label: "Coaching privé", href: "coaching.html" },
+    { id: "maison", label: "L'institut", href: "maison.html" },
     { id: "faq", label: "FAQ", href: "faq.html" },
     { id: "contact", label: "Contact", href: "contact.html" }
   ];
-
   function renderHeader() {
     var mount = doc.getElementById("site-header");
     if (!mount) return;
@@ -91,13 +90,13 @@
     mount.outerHTML =
       '<header class="site-header" id="site-header" data-tone="' + tone + '">' +
         '<div class="container site-header__inner">' +
-          '<a class="logo" href="index.html" aria-label="Jolies Mains — retour à l\'accueil">' +
-            '<span class="logo__word">Jolies Mains</span><span class="logo__sub">Onglerie &amp; formations · Rennes</span>' +
+          '<a class="logo logo--mark" href="index.html" aria-label="Jolies Mains Institut — retour à l\'accueil">' +
+            '<span class="logo-mark" aria-hidden="true"></span>' +
           '</a>' +
           '<nav class="nav-bar" aria-label="Rubriques principales"><ul>' + links + '</ul></nav>' +
           '<div class="header-actions">' +
             '<a class="btn btn--sm header-cta" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver un rendez-vous sur Square (nouvel onglet)">' +
-              '<span class="header-cta__label">Réserver</span>' +
+              '<span class="header-cta__label">Réserver<span class="header-cta__more"> sur Square</span></span>' +
             '</a>' +
             '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-open">' +
               '<span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"></span>' +
@@ -121,25 +120,29 @@
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-label", "Menu principal");
     el.innerHTML =
+      '<div class="menu__scrim" data-menu-close aria-hidden="true"></div>' +
+      '<div class="menu__panel">' +
+      '<span class="menu__glint" aria-hidden="true"></span>' +
       '<div class="container menu__top">' +
         '<button class="menu__close" type="button" id="menu-close">' + JM.icon("close") + '<span>Fermer</span></button>' +
-        '<a class="logo" href="index.html"><span class="logo__word">Jolies Mains</span><span class="logo__sub">Onglerie &amp; formations · Rennes</span></a>' +
+        '<a class="logo logo--mark" href="index.html" aria-label="Jolies Mains Institut — accueil"><span class="logo-mark" aria-hidden="true"></span></a>' +
         '<span></span>' +
       '</div>' +
       '<div class="container menu__body">' +
         '<nav aria-label="Menu complet"><ul class="menu__list">' + items + '</ul></nav>' +
         '<div class="menu__aside">' +
-          '<div class="menu__visual"><img src="assets/img/realisations/pose-americaine-sm.webp" alt="" loading="lazy" width="525" height="700"></div>' +
+          '<div class="menu__visual"><img src="assets/img/jade/amande-bordeaux-noeuds-argent-sm.webp" alt="" loading="lazy" width="525" height="643"></div>' +
           '<div class="menu__info">' +
             '<p>' + S.adresse.rue + '<br>' + S.adresse.codePostal + ' ' + S.adresse.ville + '</p>' +
             '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a><br><a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
-            '<a class="btn btn--light btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener">Prendre rendez-vous ' + JM.icon("external") + '</a>' +
+            '<a class="btn btn--bordeaux btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener">Réserver sur Square ' + JM.icon("external") + '</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="container menu__bottom">' +
         JM.ext(S.instagram.url, "Instagram " + S.instagram.compte) +
         '<a href="maquette.html">Notes de maquette</a>' +
+      '</div>' +
       '</div>';
     doc.body.appendChild(el);
   }
@@ -151,19 +154,19 @@
     mount.outerHTML =
       '<footer class="site-footer">' +
         '<div class="container footer-v2">' +
-          '<p class="footer-v2__giant" aria-label="Jolies Mains"><span aria-hidden="true">Jolies</span> <span aria-hidden="true">Mains</span></p>' +
+          '<p class="footer-v3__logo" role="img" aria-label="Jolies Mains Institut"><span class="logo-mark logo-mark--xl" aria-hidden="true"></span></p>' +
           '<div class="footer-v2__rule" aria-hidden="true"><span></span>' + JM.monogram("footer-v2__mark") + '<span></span></div>' +
           '<div class="footer-v2__grid">' +
             '<div class="footer-v2__intro">' +
               '<h2 class="footer__title">Institut Jolies Mains</h2>' +
               '<p>Institut d\'onglerie et de formation à Rennes : poses, nail art, formations de groupe et coaching privé.</p>' +
               '<div class="btn-row">' +
-                '<a class="btn btn--champagne btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver ' + JM.icon("external") + '</a>' +
+                '<a class="btn btn--bordeaux btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver sur Square ' + JM.icon("external") + '</a>' +
                 JM.ext(S.instagram.url, JM.icon("instagram") + '<span>' + S.instagram.compte + '</span>', "footer-v2__insta", "Instagram " + S.instagram.compte + " (nouvel onglet)") +
               '</div>' +
             '</div>' +
             '<div><h2 class="footer__title">L\'institut</h2><ul class="footer__list">' +
-              '<li><a href="prestations.html">Prestations &amp; tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
+              '<li><a href="prestations.html">Prestations et tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
               '<li><a href="maison.html">Mon histoire</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
               '<li>' + JM.ext(S.square.carteCadeau, "Carte cadeau") + '</li>' +
             '</ul></div>' +
@@ -248,6 +251,7 @@
     }
     openBtn.addEventListener("click", open);
     closeBtn.addEventListener("click", close);
+    menu.querySelectorAll("[data-menu-close]").forEach(function (b) { b.addEventListener("click", close); });
     menu.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     menu.querySelectorAll("a[href]").forEach(function (a) {
       a.addEventListener("click", function () {
@@ -462,6 +466,9 @@
   /* ------------------------------------------------------------------ */
   /* Initialisation                                                     */
   /* ------------------------------------------------------------------ */
+  /* iOS : active les états :active (reflet des boutons au toucher) */
+  doc.addEventListener("touchstart", function () {}, { passive: true });
+
   renderHeader();
   renderMenu();
   renderFooter();
