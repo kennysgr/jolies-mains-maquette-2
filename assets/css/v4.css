@@ -16,9 +16,9 @@
 
 /* 1. PALETTE --------------------------------------------------------------- */
 :root {
-  --c-bg: #3B261D;          /* chocolat chaud, fond principal */
-  --c-bg-2: #33201A;        /* chocolat plus profond (sections alternées) */
-  --c-bg-3: #462E23;        /* chocolat plus clair (cartes, panneaux) */
+  --c-bg: #35221A;          /* chocolat chaud, fond principal */
+  --c-bg-2: #2E1C16;        /* chocolat plus profond (sections alternées) */
+  --c-bg-3: #422A20;        /* chocolat plus clair (cartes, panneaux) */
   --c-deep: #261711;        /* pied de page */
   --c-nude: #E8D5C1;        /* barre de navigation beige nude */
   --c-nude-hi: #F2E5D6;
@@ -28,7 +28,7 @@
   --c-gold: #D3B48D;        /* filets, sur-titres */
   --c-bord: #7E2436;        /* bordeaux : bouton Réserver */
   --c-bord-hi: #96304A;
-  --c-choc-ink: #3B261D;    /* texte chocolat sur beige */
+  --c-choc-ink: #35221A;    /* texte chocolat sur beige */
 
   /* Les composants hérités (V1/V2) sont dessinés pour un fond clair :
      on réassigne leurs variables pour qu'ils passent sur le chocolat. */
@@ -538,4 +538,33 @@ select option { background: var(--c-bg); color: var(--c-head); }
   .btn::after { display: none; }
   .menu__panel, .menu__link { transition: none; }
   .g-grid .g-item .gframe__img, .gframe__inner .gframe__img { transition: none; }
+}
+
+/* L'Institut : informations pratiques du lieu */
+.inst-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.inst-fact { border: 1px solid rgba(232, 213, 193, 0.18); border-radius: 16px; padding: 1.1rem 1.2rem; background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); }
+.inst-fact .eyebrow { margin-bottom: 0.5rem; }
+.inst-fact p:last-child { color: var(--c-text); line-height: 1.7; }
+.story__portrait, .story__portrait img { border-radius: 14px; }
+
+/* Correctifs pages intérieures (contraste sur chocolat) */
+.theme-dark .placeholder, .on-dark .placeholder, .page-hero .placeholder { background: linear-gradient(160deg, rgba(232,213,193,0.07), rgba(232,213,193,0.02)); color: var(--c-muted); border: 1px dashed rgba(232,213,193,0.28); }
+.on-dark .placeholder__title, .page-hero .placeholder__title { color: var(--c-head); }
+.on-dark .placeholder__text, .page-hero .placeholder__text { color: var(--c-muted); }
+.badge--real { color: #CFE0C4; background: rgba(160, 200, 150, 0.1); border-color: rgba(160, 200, 150, 0.35); }
+.pricing-note__big .italic { color: var(--c-gold); }
+/* Textes d'accent : le bordeaux reste réservé aux boutons, l'or clair le remplace sur chocolat */
+.numeral, .prose:not(.prose--suite) p:first-of-type::first-letter, .badge--demo, .notice svg, .acc-trigger:hover,
+.manifesto__text .italic, .req, .field__error, .breadcrumb a:hover, .story__text .opening .italic, .profile__num,
+.quote-block__mark, .programme li::before, .benefit__num, .faq-nav a:hover, .faq-group__title, .hours__row.is-today,
+.folder__num, .bcard__price strong, .bcard--date .bcard__num em, .cart-line__remove:hover { color: var(--c-gold); }
+.badge--demo { background: rgba(211, 180, 141, 0.1); border-color: rgba(211, 180, 141, 0.4); }
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-bottom-color: #E59AA8; box-shadow: 0 1px 0 #E59AA8; }
+.field__error { color: #F0B3BE; }
+.buy-card { background: linear-gradient(160deg, rgba(232,213,193,0.09), rgba(232,213,193,0.03)); border-color: rgba(232,213,193,0.24); border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 50px -30px rgba(0,0,0,0.7); }
+.buy-card__price { color: var(--c-head); }
+.buy-card__fact span:first-child { color: var(--c-muted); }
+@media (max-width: 899px) {
+  .page-hero__visual .placeholder { height: auto !important; aspect-ratio: 16 / 10; }
 }
