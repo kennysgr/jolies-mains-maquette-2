@@ -122,21 +122,20 @@
     el.innerHTML =
       '<div class="menu__scrim" data-menu-close aria-hidden="true"></div>' +
       '<div class="menu__panel">' +
-      '<span class="menu__glint" aria-hidden="true"></span>' +
       '<div class="container menu__top">' +
-        '<button class="menu__close" type="button" id="menu-close">' + JM.icon("close") + '<span>Fermer</span></button>' +
         '<a class="logo logo--mark" href="index.html" aria-label="Jolies Mains Institut — accueil"><span class="logo-mark" aria-hidden="true"></span></a>' +
         '<span></span>' +
+        '<button class="menu__close" type="button" id="menu-close">' + JM.icon("close") + '<span>Fermer</span></button>' +
       '</div>' +
       '<div class="container menu__body">' +
         '<nav aria-label="Menu complet"><ul class="menu__list">' + items + '</ul></nav>' +
         '<div class="menu__aside">' +
-          '<div class="menu__visual"><img src="assets/img/jade/amande-bordeaux-noeuds-argent-sm.webp" alt="" loading="lazy" width="525" height="643"></div>' +
           '<div class="menu__info">' +
-            '<p>' + S.adresse.rue + '<br>' + S.adresse.codePostal + ' ' + S.adresse.ville + '</p>' +
-            '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a><br><a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
-            '<a class="btn btn--bordeaux btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener">Réserver sur Square ' + JM.icon("external") + '</a>' +
+            '<p>' + S.adresse.rue + ', ' + S.adresse.codePostal + ' ' + S.adresse.ville + '</p>' +
+            '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a></p>' +
+            '<p><a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
           '</div>' +
+          '<a class="btn btn--bordeaux" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver sur Square ' + JM.icon("external") + '</a>' +
         '</div>' +
       '</div>' +
       '<div class="container menu__bottom">' +
@@ -154,7 +153,7 @@
     mount.outerHTML =
       '<footer class="site-footer">' +
         '<div class="container footer-v2">' +
-          '<p class="footer-v3__logo" role="img" aria-label="Jolies Mains Institut"><span class="logo-mark logo-mark--xl" aria-hidden="true"></span></p>' +
+          '<p class="footer-v3__logo" role="img" aria-label="Jolies Mains Institut"><span class="relief" data-relief="logo" aria-hidden="true"></span></p>' +
           '<div class="footer-v2__rule" aria-hidden="true"><span></span>' + JM.monogram("footer-v2__mark") + '<span></span></div>' +
           '<div class="footer-v2__grid">' +
             '<div class="footer-v2__intro">' +
@@ -167,7 +166,7 @@
             '</div>' +
             '<div><h2 class="footer__title">L\'institut</h2><ul class="footer__list">' +
               '<li><a href="prestations.html">Prestations et tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
-              '<li><a href="maison.html">Mon histoire</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
+              '<li><a href="maison.html">L\'institut</a></li><li><a href="maison.html#fondatrice">La fondatrice</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
               '<li>' + JM.ext(S.square.carteCadeau, "Carte cadeau") + '</li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Se former</h2><ul class="footer__list">' +
@@ -398,7 +397,7 @@
 
   /* Apparitions au défilement */
   JM.reveal = function (scope) {
-    var els = (scope || doc).querySelectorAll("[data-reveal]:not(.is-visible)");
+    var els = (scope || doc).querySelectorAll("[data-reveal]:not(.is-visible), .bigletter:not(.is-visible)");
     if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
     var io = JM._io || (JM._io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -407,6 +406,33 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }));
     els.forEach(function (el) { io.observe(el); });
   };
+  /* Filet de sécurité : si une apparition ne se déclenche pas (défilement très rapide,
+     navigateur ancien), le contenu devient visible dès qu'il entre dans l'écran. */
+  function revealCheck() {
+    var vh = window.innerHeight;
+    doc.querySelectorAll("[data-reveal]:not(.is-visible), .bigletter:not(.is-visible)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("is-visible");
+    });
+  }
+  var rcT = null;
+  window.addEventListener("scroll", function () { if (!rcT) rcT = setTimeout(function () { rcT = null; revealCheck(); }, 120); }, { passive: true });
+  window.addEventListener("load", function () { setTimeout(revealCheck, 300); });
+  JM.revealCheck = revealCheck;
+  /* Lettres géantes : légère profondeur au défilement (désactivée si animations réduites) */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var lt = false;
+    var paintLetters = function () {
+      lt = false;
+      var vh = window.innerHeight;
+      doc.querySelectorAll(".bigletter.is-visible").forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        el.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1) + "px");
+      });
+    };
+    window.addEventListener("scroll", function () { if (!lt) { lt = true; requestAnimationFrame(paintLetters); } }, { passive: true });
+  }
 
   /* Helpers de rendu partagés */
   JM.placeholder = function (title, text, cls) {
@@ -417,6 +443,44 @@
     opts = opts || {};
     var file = "assets/img/realisations/" + name + (opts.small ? "-sm" : "") + ".webp";
     return '<img src="' + file + '" alt="' + JM.esc(alt || "") + '"' + (opts.eager ? "" : ' loading="lazy"') + ' decoding="async">';
+  };
+
+  /* Lettres géantes du logo dans les fonds (pages intérieures) :
+     un cadrage différent d'une section à l'autre */
+  var PAGE_LETTER = { prestations: "S", galerie: "J", formations: "A", formation: "E", coaching: "N", maison: "M", faq: "O", contact: "L", boutique: "I", espace: "I", mentions: "E", maquette: "O", erreur: "O" };
+  var CYCLE = ["O", "M", "J", "S", "A", "N"];
+  function addLetter(section, L) {
+    if (!section || section.querySelector(":scope > .bigletter")) return;
+    section.classList.add("has-letter");
+    var sp = doc.createElement("span");
+    sp.className = "bigletter bigletter--" + L;
+    sp.setAttribute("data-relief", "big");
+    sp.setAttribute("data-letter", L);
+    sp.setAttribute("aria-hidden", "true");
+    section.insertBefore(sp, section.firstChild);
+  }
+  function decorateLetters() {
+    if (page === "accueil") return; /* l'accueil place ses lettres dans le HTML */
+    var hero = doc.querySelector("main .page-hero");
+    var first = PAGE_LETTER[page] || "O";
+    if (hero) addLetter(hero, first);
+    var secs = doc.querySelectorAll("main > section:not(.page-hero), main > div > section");
+    var k = CYCLE.indexOf(first) + 1;
+    secs.forEach(function (sec, i) {
+      if (i % 3 !== 1) return;
+      var L = CYCLE[k++ % CYCLE.length];
+      if (L === first) L = CYCLE[k++ % CYCLE.length];
+      addLetter(sec, L);
+    });
+  }
+
+  /* Cadre photo en verre : rebords givrés (la photo floutée), centre net */
+  JM.gframe = function (src, alt, opts) {
+    opts = opts || {};
+    var w = opts.w || 640, h = opts.h || 800;
+    return '<img class="gframe__frost" src="' + (opts.frost || src) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+      '<span class="gframe__inner"><img class="gframe__img" src="' + src + '" alt="' + JM.esc(alt || "") + '" width="' + w + '" height="' + h + '"' +
+      (opts.eager ? "" : ' loading="lazy"') + ' decoding="async"' + (opts.style ? ' style="' + opts.style + '"' : "") + '></span>';
   };
 
   /* Titre : évite la coupure au trait d'union (« Semi-/permanent ») */
@@ -472,7 +536,8 @@
   renderHeader();
   renderMenu();
   renderFooter();
-  renderDemoPill();
+  /* V4 : plus de badge flottant ; les démonstrations restent signalées sur place et dans le pied de page */
+  decorateLetters();
   fillSiteData();
   initHeader();
   initMenu();
