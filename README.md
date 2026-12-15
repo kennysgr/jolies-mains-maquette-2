@@ -30,6 +30,19 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 - FAQ avec recherche et filtres par catégorie.
 - Point de restauration de la V1 : branche `v1-stable` du dépôt.
 
+## Version 4 — chocolat, relief et verre
+
+- Styles V4 dans `assets/css/v4.css`, chargé après `v2.css` sur toutes les pages (à la place de `v3.css`, conservé dans le dépôt).
+- Fond chocolat chaud (nuances qui varient d'une section à l'autre), barre de navigation beige nude, texte beige, bordeaux réservé au bouton « Réserver ».
+- Logo vectorisé à partir du logo officiel : `assets/img/ui/logo-jolies-mains.svg` et `assets/js/logo-data.js` (tracés lettre par lettre).
+- Relief sculpté dans la matière du fond (`assets/js/relief.js`, filtre SVG) : « JOLIES MAINS » en entier sur l'accueil et dans le pied de page, lettres géantes recadrées en arrière-plan des sections (J, O, M… attribuées dans `main.js`, `PAGE_LETTER`).
+- Photos en rectangles légèrement arrondis dans un cadre de verre (bords givrés, reflet qui glisse au survol), format d'origine conservé dans la galerie.
+- Catégories du menu en capsules de verre ; page active teintée ; menu déroulant sur téléphone.
+- L'Institut : le lieu, puis une section distincte « À propos de la fondatrice » (`maison.html#fondatrice`) avec le texte « Mon histoire ».
+- Avis clientes masqués tant qu'aucun avis réel n'est fourni ; le badge flottant de démonstration est retiré (les démonstrations restent signalées sur place et dans le pied de page).
+- Animations coupées en mode « réduire les animations » ; tout le contenu reste visible si une animation ne se lance pas.
+- Point de restauration de la V3 : branche `v3-stable` du dépôt.
+
 ## Version 3 — nouvelle direction artistique
 
 - Styles V3 dans `assets/css/v3.css`, chargé après `v2.css` sur toutes les pages (le retirer rétablit l'apparence V2).
