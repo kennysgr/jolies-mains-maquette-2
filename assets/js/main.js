@@ -61,7 +61,7 @@
     { id: "galerie", label: "Galerie", href: "galerie.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
     { id: "coaching", label: "Coaching privé", href: "coaching.html" },
-    { id: "maison", label: "L'institut", href: "maison.html" },
+    { id: "maison", label: "L'Institut", href: "maison.html" },
     { id: "faq", label: "FAQ", href: "faq.html" },
     { id: "contact", label: "Contact", href: "contact.html" },
     { id: "boutique", label: "Boutique digitale", href: "boutique.html" }
@@ -77,7 +77,7 @@
     { id: "galerie", label: "Galerie", href: "galerie.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
     { id: "coaching", label: "Coaching privé", href: "coaching.html" },
-    { id: "maison", label: "L'institut", href: "maison.html" },
+    { id: "maison", label: "L'Institut", href: "maison.html" },
     { id: "faq", label: "FAQ", href: "faq.html" },
     { id: "contact", label: "Contact", href: "contact.html" }
   ];
