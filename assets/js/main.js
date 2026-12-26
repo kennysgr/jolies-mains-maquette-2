@@ -71,32 +71,60 @@
 
   function current(id) { return id === page || (page === "formation" && id === "formations") || (page === "espace" && id === "boutique") ? ' aria-current="page"' : ""; }
 
-  /* Barre principale : les rubriques essentielles, en mots simples */
+  /* Barre principale (V5) : quatre rubriques, le reste dans le menu complet */
   var BAR = [
-    { id: "prestations", label: "Prestations et tarifs", href: "prestations.html" },
+    { id: "prestations", label: "Prestations", href: "prestations.html" },
     { id: "galerie", label: "Galerie", href: "galerie.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
-    { id: "coaching", label: "Coaching privé", href: "coaching.html" },
-    { id: "maison", label: "L'Institut", href: "maison.html" },
-    { id: "faq", label: "FAQ", href: "faq.html" },
-    { id: "contact", label: "Contact", href: "contact.html" }
+    { id: "maison", label: "L'Institut", href: "maison.html" }
   ];
+  /* Visuel affiché dans le menu au survol de chaque rubrique */
+  var MENU_IMG = {
+    accueil: "assets/img/jade/amande-fleurs-chocolat-or-sm.webp",
+    prestations: "assets/img/realisations/pose-americaine-sm.webp",
+    galerie: "assets/img/jade/stiletto-leopard-or-sm.webp",
+    formations: "assets/img/realisations/formation-atelier-sm.webp",
+    coaching: "assets/img/realisations/gainage-sm.webp",
+    maison: "assets/img/jade/amande-nude-nacre-sm.webp",
+    faq: "assets/img/jade/french-carree-blanche-sm.webp",
+    contact: "assets/img/jade/amande-french-pois-sm.webp",
+    boutique: "assets/img/realisations/nail-art-sm.webp"
+  };
+
+  /* Logo vectoriel « JOLIES MAINS » (tracés officiels, lettre par lettre).
+     mode "wide" : une ligne ; "stack" : JOLIES / MAINS sur deux lignes. */
+  var LOGO_T = 'transform="translate(0,372) scale(0.05,-0.05)"';
+  JM.logoSVG = function (mode, cls, withInstitut) {
+    var P = JM.logoPaths;
+    if (!P) return "";
+    function letter(d, i) { return '<g class="lg-l" style="--i:' + i + '"><path ' + LOGO_T + ' d="' + d + '"/></g>'; }
+    var jol = P.main.slice(0, 6).map(letter).join("");
+    var mai = P.main.slice(6).map(function (d, k) { return letter(d, k + 6); }).join("");
+    var vb, body;
+    if (mode === "stack") {
+      vb = "25.7 28 804.9 486";
+      body = '<g class="lg-row">' + jol + '</g><g class="lg-row" transform="translate(-877.2,273)">' + mai + '</g>';
+    } else {
+      vb = withInstitut ? "25.7 28 1682.1 324" : "25.7 28 1682.1 213";
+      body = jol + mai + (withInstitut ? '<g class="lg-inst">' + P.institut.map(function (d) { return '<path ' + LOGO_T + ' d="' + d + '"/>'; }).join("") + '</g>' : "");
+    }
+    return '<svg class="' + (cls || "") + '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="currentColor">' + body + '</svg>';
+  };
+
   function renderHeader() {
     var mount = doc.getElementById("site-header");
     if (!mount) return;
     var links = BAR.map(function (n) {
-      return '<li><a class="nav-bar__link" href="' + n.href + '"' + current(n.id) + '>' + n.label + '</a></li>';
+      return '<li><a class="nav-bar__link" href="' + n.href + '"' + current(n.id) + '><span data-text="' + n.label + '">' + n.label + '</span></a></li>';
     }).join("");
     mount.outerHTML =
       '<header class="site-header" id="site-header" data-tone="' + tone + '">' +
         '<div class="container site-header__inner">' +
-          '<a class="logo logo--mark" href="index.html" aria-label="Jolies Mains Institut — retour à l\'accueil">' +
-            '<span class="logo-mark" aria-hidden="true"></span>' +
-          '</a>' +
+          '<a class="logo" href="index.html" aria-label="Jolies Mains Institut — retour à l\'accueil">' + JM.logoSVG("wide", "logo__svg") + '</a>' +
           '<nav class="nav-bar" aria-label="Rubriques principales"><ul>' + links + '</ul></nav>' +
           '<div class="header-actions">' +
-            '<a class="btn btn--sm header-cta" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver un rendez-vous sur Square (nouvel onglet)">' +
-              '<span class="header-cta__label">Réserver<span class="header-cta__more"> sur Square</span></span>' +
+            '<a class="header-cta" data-magnetic href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">' +
+              '<span class="header-cta__label"><span class="header-cta__more">Prendre rendez-vous</span><span class="header-cta__short">Rendez-vous</span></span>' +
             '</a>' +
             '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-open">' +
               '<span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"></span>' +
@@ -109,8 +137,8 @@
 
   function renderMenu() {
     var items = NAV.map(function (n, i) {
-      return '<li class="menu__item"><a class="menu__link" href="' + n.href + '"' + current(n.id) +
-        ' style="transition-delay:' + (0.18 + i * 0.05).toFixed(2) + 's"><span>' + String(i + 1).padStart(2, "0") +
+      return '<li class="menu__item"><a class="menu__link" href="' + n.href + '"' + current(n.id) + ' data-img="' + (MENU_IMG[n.id] || "") + '"' +
+        ' style="--d:' + (0.25 + i * 0.045).toFixed(3) + 's"><span class="menu__num">' + String(i + 1).padStart(2, "0") +
         '</span><span class="menu__label">' + n.label + '</span></a></li>';
     }).join("");
     var el = doc.createElement("div");
@@ -120,53 +148,55 @@
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-label", "Menu principal");
     el.innerHTML =
-      '<div class="menu__scrim" data-menu-close aria-hidden="true"></div>' +
       '<div class="menu__panel">' +
       '<div class="container menu__top">' +
-        '<a class="logo logo--mark" href="index.html" aria-label="Jolies Mains Institut — accueil"><span class="logo-mark" aria-hidden="true"></span></a>' +
-        '<span></span>' +
-        '<button class="menu__close" type="button" id="menu-close">' + JM.icon("close") + '<span>Fermer</span></button>' +
+        '<a class="logo" href="index.html" aria-label="Jolies Mains Institut — accueil">' + JM.logoSVG("wide", "logo__svg") + '</a>' +
+        '<button class="menu__close" type="button" id="menu-close"><span>Fermer</span>' + JM.icon("close") + '</button>' +
       '</div>' +
       '<div class="container menu__body">' +
         '<nav aria-label="Menu complet"><ul class="menu__list">' + items + '</ul></nav>' +
-        '<div class="menu__aside">' +
-          '<div class="menu__info">' +
-            '<p>' + S.adresse.rue + ', ' + S.adresse.codePostal + ' ' + S.adresse.ville + '</p>' +
-            '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a></p>' +
-            '<p><a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
-          '</div>' +
-          '<a class="btn btn--bordeaux" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver sur Square ' + JM.icon("external") + '</a>' +
-        '</div>' +
+        '<figure class="menu__visual" aria-hidden="true"><img src="' + MENU_IMG.accueil + '" alt="" loading="lazy" decoding="async"></figure>' +
       '</div>' +
       '<div class="container menu__bottom">' +
-        JM.ext(S.instagram.url, "Instagram " + S.instagram.compte) +
-        '<a href="maquette.html">Notes de maquette</a>' +
+        '<div class="menu__info">' +
+          '<p>' + S.adresse.rue + ', ' + S.adresse.codePostal + ' ' + S.adresse.ville + '</p>' +
+          '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a> · <a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
+          '<p>' + JM.ext(S.instagram.url, "Instagram " + S.instagram.compte) + ' · <a href="maquette.html">Notes de maquette</a></p>' +
+        '</div>' +
+        '<a class="btn btn--light" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">Prendre rendez-vous ' + JM.icon("external") + '</a>' +
       '</div>' +
       '</div>';
     doc.body.appendChild(el);
+    /* Aperçu : la photo change au survol / au focus de chaque rubrique */
+    var vis = el.querySelector(".menu__visual img");
+    el.querySelectorAll(".menu__link").forEach(function (a) {
+      function show() {
+        var src = a.getAttribute("data-img");
+        if (!src || vis.getAttribute("src") === src) return;
+        vis.parentNode.classList.add("is-swapping");
+        setTimeout(function () { vis.src = src; vis.parentNode.classList.remove("is-swapping"); }, 180);
+      }
+      a.addEventListener("mouseenter", show);
+      a.addEventListener("focus", show);
+    });
   }
 
   function renderFooter() {
     var mount = doc.getElementById("site-footer");
     if (!mount) return;
-    var hours = S.horaires.map(function (h) { return "<dt>" + h.jour + "</dt><dd>" + h.heures + "</dd>"; }).join("");
+    var hours = S.horaires.map(function (h) { return "<dt>" + h.jour + "</dt><dd>" + h.heures.replace(/h00/g, "h") + "</dd>"; }).join("");
     mount.outerHTML =
       '<footer class="site-footer">' +
-        '<div class="container footer-v2">' +
-          '<p class="footer-v3__logo" role="img" aria-label="Jolies Mains Institut"><span class="relief" data-relief="logo" aria-hidden="true"></span></p>' +
-          '<div class="footer-v2__rule" aria-hidden="true"><span></span>' + JM.monogram("footer-v2__mark") + '<span></span></div>' +
-          '<div class="footer-v2__grid">' +
-            '<div class="footer-v2__intro">' +
-              '<h2 class="footer__title">Institut Jolies Mains</h2>' +
-              '<p>Institut d\'onglerie et de formation à Rennes : poses, nail art, formations de groupe et coaching privé.</p>' +
-              '<div class="btn-row">' +
-                '<a class="btn btn--bordeaux btn--sm" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Réserver sur Square (nouvel onglet)">Réserver sur Square ' + JM.icon("external") + '</a>' +
-                JM.ext(S.instagram.url, JM.icon("instagram") + '<span>' + S.instagram.compte + '</span>', "footer-v2__insta", "Instagram " + S.instagram.compte + " (nouvel onglet)") +
-              '</div>' +
-            '</div>' +
+        '<div class="container">' +
+          '<a class="footer-cta" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">' +
+            '<span class="footer-cta__kicker">Institut d\'onglerie · Rennes</span>' +
+            '<span class="footer-cta__title" data-split>Prendre <span class="italic">rendez-vous</span></span>' +
+            '<span class="footer-cta__arrow" aria-hidden="true">' + JM.icon("arrow") + '</span>' +
+          '</a>' +
+          '<div class="footer__grid">' +
             '<div><h2 class="footer__title">L\'institut</h2><ul class="footer__list">' +
               '<li><a href="prestations.html">Prestations et tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
-              '<li><a href="maison.html">L\'institut</a></li><li><a href="maison.html#fondatrice">La fondatrice</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
+              '<li><a href="maison.html">L\'Institut</a></li><li><a href="maison.html#fondatrice">La fondatrice</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
               '<li>' + JM.ext(S.square.carteCadeau, "Carte cadeau") + '</li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Se former</h2><ul class="footer__list">' +
@@ -178,29 +208,17 @@
               '<li>' + JM.ext(S.adresse.itineraire, "Itinéraire") + '</li>' +
               '<li><a href="' + S.telephoneLien + '">' + S.telephone + '</a></li>' +
               '<li><a href="mailto:' + S.email + '">' + S.email + '</a></li>' +
+              '<li>' + JM.ext(S.instagram.url, S.instagram.compte, "", "Instagram " + S.instagram.compte + " (nouvel onglet)") + '</li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Horaires</h2><dl class="footer__hours">' + hours + '</dl></div>' +
           '</div>' +
-          '<div class="footer__legal">' +
-            '<span>© ' + new Date().getFullYear() + ' Institut Jolies Mains · Maquette de démonstration, site non définitif</span>' +
-            '<span class="footer__legal-links"><a href="mentions-legales.html">Mentions légales</a><a href="maquette.html">Notes de maquette</a><a href="contact.html">Contact</a></span>' +
-          '</div>' +
+        '</div>' +
+        '<p class="footer__logo" role="img" aria-label="Jolies Mains">' + JM.logoSVG("wide", "footer__logo-svg") + '</p>' +
+        '<div class="container footer__legal">' +
+          '<span>© ' + new Date().getFullYear() + ' Institut Jolies Mains · Maquette de démonstration, site non définitif</span>' +
+          '<span class="footer__legal-links"><a href="mentions-legales.html">Mentions légales</a><a href="maquette.html">Notes de maquette</a><a href="contact.html">Contact</a></span>' +
         '</div>' +
       '</footer>';
-  }
-
-  function renderDemoPill() {
-    try { if (sessionStorage.getItem("jm-pill-closed")) return; } catch (e) { /* stockage indisponible */ }
-    var el = doc.createElement("div");
-    el.className = "demo-pill";
-    el.setAttribute("role", "note");
-    el.innerHTML = '<a href="maquette.html"><span class="demo-pill__dot" aria-hidden="true"></span>Maquette de démonstration</a>' +
-      '<button class="demo-pill__close" type="button" aria-label="Masquer ce badge">' + JM.icon("close") + '</button>';
-    el.querySelector("button").addEventListener("click", function () {
-      el.remove();
-      try { sessionStorage.setItem("jm-pill-closed", "1"); } catch (e) { /* ignore */ }
-    });
-    doc.body.appendChild(el);
   }
 
   /* ------------------------------------------------------------------ */
@@ -397,7 +415,7 @@
 
   /* Apparitions au défilement */
   JM.reveal = function (scope) {
-    var els = (scope || doc).querySelectorAll("[data-reveal]:not(.is-visible), .bigletter:not(.is-visible)");
+    var els = (scope || doc).querySelectorAll("[data-reveal]:not(.is-visible)");
     if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
     var io = JM._io || (JM._io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -410,7 +428,7 @@
      navigateur ancien), le contenu devient visible dès qu'il entre dans l'écran. */
   function revealCheck() {
     var vh = window.innerHeight;
-    doc.querySelectorAll("[data-reveal]:not(.is-visible), .bigletter:not(.is-visible)").forEach(function (el) {
+    doc.querySelectorAll("[data-reveal]:not(.is-visible)").forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("is-visible");
     });
@@ -528,6 +546,127 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* V5 — Interactions immersives                                       */
+  /* ------------------------------------------------------------------ */
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  JM.reduced = REDUCED;
+  JM.fine = FINE;
+
+  /* Titres révélés mot à mot : [data-split] */
+  JM.split = function (scope) {
+    (scope || doc).querySelectorAll("[data-split]:not(.is-split)").forEach(function (el) {
+      var i = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var parts = n.textContent.split(/(\s+)/);
+            var frag = doc.createDocumentFragment();
+            parts.forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(doc.createTextNode(" ")); return; }
+              var w = doc.createElement("span"); w.className = "w";
+              var inner = doc.createElement("span"); inner.textContent = t; inner.style.setProperty("--wi", i++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== "BR" && !n.classList.contains("w")) { walk(n); }
+        });
+      })(el);
+      el.classList.add("is-split");
+      if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "split");
+    });
+  };
+
+  /* Transitions entre les pages : rideau chocolat (désactivé si animations réduites) */
+  function initPageTransitions() {
+    if (REDUCED) return;
+    doc.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-no-transition")) return;
+      var url;
+      try { url = new URL(a.getAttribute("href"), location.href); } catch (err) { return; }
+      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; /* ancre de la même page */
+      e.preventDefault();
+      try { sessionStorage.setItem("jm-pt", "1"); } catch (err) { /* ignore */ }
+      root.classList.remove("pt-in");
+      root.classList.add("pt-out");
+      setTimeout(function () { location.href = url.href; }, 520);
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) root.classList.remove("pt-out", "pt-in"); });
+    setTimeout(function () { root.classList.remove("pt-in"); }, 1400);
+  }
+
+  /* Curseur : anneau qui suit la souris et affiche « Voir » sur les photos */
+  function initCursor() {
+    if (!FINE || REDUCED) return;
+    var c = doc.createElement("div");
+    c.className = "cursor"; c.setAttribute("aria-hidden", "true");
+    c.innerHTML = '<span class="cursor__ring"></span><span class="cursor__label"></span>';
+    doc.body.appendChild(c);
+    var lbl = c.querySelector(".cursor__label");
+    var x = -100, y = -100, cx = -100, cy = -100, raf = null;
+    function loop() {
+      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+      c.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+    doc.addEventListener("mousemove", function (e) {
+      x = e.clientX; y = e.clientY;
+      c.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(loop);
+      var t = e.target.closest ? e.target.closest("[data-cursor], a, button, label, input, select, textarea") : null;
+      var label = t && t.getAttribute("data-cursor");
+      c.classList.toggle("is-link", !!t && !label);
+      c.classList.toggle("is-label", !!label);
+      if (label && lbl.textContent !== label) lbl.textContent = label;
+    }, { passive: true });
+    doc.addEventListener("mouseleave", function () { c.classList.remove("is-on"); });
+    doc.addEventListener("mousedown", function () { c.classList.add("is-down"); });
+    doc.addEventListener("mouseup", function () { c.classList.remove("is-down"); });
+  }
+
+  /* Boutons aimantés (souris uniquement) */
+  function initMagnetic() {
+    if (!FINE || REDUCED) return;
+    doc.addEventListener("mousemove", function (e) {
+      var m = e.target.closest && e.target.closest("[data-magnetic]");
+      doc.querySelectorAll("[data-magnetic].is-mag").forEach(function (el) {
+        if (el !== m) { el.classList.remove("is-mag"); el.style.transform = ""; }
+      });
+      if (!m) return;
+      var r = m.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      m.classList.add("is-mag");
+      m.style.transform = "translate(" + (dx * 10).toFixed(1) + "px," + (dy * 8).toFixed(1) + "px)";
+    }, { passive: true });
+  }
+
+  /* Profondeur au défilement : [data-speed] (positif = plus lent que la page) */
+  function initParallax() {
+    if (REDUCED) return;
+    var els = [], ticking = false;
+    function collect() { els = Array.prototype.slice.call(doc.querySelectorAll("[data-speed]")); }
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight, small = window.innerWidth < 900;
+      els.forEach(function (el) {
+        var r = (el.parentNode || el).getBoundingClientRect();
+        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+        var sp = parseFloat(el.getAttribute("data-speed")) * (small ? 0.5 : 1);
+        el.style.setProperty("--par", ((r.top + r.height / 2 - vh / 2) * sp).toFixed(1) + "px");
+      });
+    }
+    JM.parallaxRefresh = function () { collect(); paint(); };
+    collect();
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    window.addEventListener("resize", function () { collect(); paint(); });
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Initialisation                                                     */
   /* ------------------------------------------------------------------ */
   /* iOS : active les états :active (reflet des boutons au toucher) */
@@ -537,10 +676,14 @@
   renderMenu();
   renderFooter();
   /* V4 : plus de badge flottant ; les démonstrations restent signalées sur place et dans le pied de page */
-  decorateLetters();
   fillSiteData();
   initHeader();
   initMenu();
+  JM.split();
+  initPageTransitions();
+  initCursor();
+  initMagnetic();
+  initParallax();
 
   doc.addEventListener("DOMContentLoaded", function () { JM.reveal(); });
   if (doc.readyState !== "loading") JM.reveal();

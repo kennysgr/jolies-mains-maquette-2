@@ -14,7 +14,7 @@ JM.boutique = [
     titre: "Les fondamentaux du gel",
     sousTitre: "Le guide de référence pour débuter",
     prix: 29,
-    couverture: { fond: "#2A1C16", texte: "#E8E0D5", accent: "#B5AA9C", motif: "amande" },
+    couverture: { fond: "#3A2219", texte: "#F2E9E0", accent: "#CDB194", motif: "amande" },
     resume: "Un eBook illustré pour comprendre les bases du travail du gel : matériel, préparation de l'ongle, gestes clés et erreurs à éviter.",
     contenu: ["Format eBook (PDF protégé)", "Lecture en ligne dans votre espace", "Mises à jour incluses"],
     sommaire: ["Introduction", "Le matériel essentiel", "La préparation de l'ongle", "Les gestes clés", "Les erreurs à éviter"]
@@ -25,7 +25,7 @@ JM.boutique = [
     titre: "La pose américaine, pas à pas",
     sousTitre: "eBook accompagné de vidéos",
     prix: 59,
-    couverture: { fond: "#5C1A24", texte: "#F7F3EE", accent: "#E8C9C0", motif: "ligne" },
+    couverture: { fond: "#5A3B2D", texte: "#F2E9E0", accent: "#CDB194", motif: "ligne" },
     resume: "La méthode détaillée en images, complétée par des vidéos de démonstration à regarder à votre rythme.",
     contenu: ["eBook (PDF protégé)", "Vidéos de démonstration", "Accès illimité depuis votre espace"],
     sommaire: ["Préparer l'ongle", "Choisir sa capsule", "La pose", "Les finitions", "L'entretien"]
@@ -36,7 +36,7 @@ JM.boutique = [
     titre: "Rapidité & rentabilité",
     sousTitre: "L'atelier en ligne",
     prix: 149,
-    couverture: { fond: "#B5AA9C", texte: "#2A1C16", accent: "#5C1A24", motif: "cercle" },
+    couverture: { fond: "#CDB194", texte: "#3A2219", accent: "#3A2219", motif: "cercle" },
     resume: "Une formation intégralement en ligne, organisée en modules vidéo, pour optimiser votre organisation et votre temps en prestation.",
     contenu: ["Modules vidéo", "Fiches pratiques à télécharger", "Suivi de progression"],
     sommaire: ["Bienvenue", "Organiser son poste", "Gagner du temps", "Fixer ses tarifs", "Conclusion"]
