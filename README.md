@@ -4,7 +4,7 @@ Maquette fonctionnelle du futur site de l'**Institut Jolies Mains** (prothésie 
 Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilation, publié avec **GitHub Pages**.
 
 > Maquette de démonstration : elle n'est pas indexée par les moteurs de recherche (`noindex` et `robots.txt`).
-> Les réservations de prestations sont **réelles** (elles ouvrent Square). Tout le reste (réservation de formation, devis, boutique, espace élève) est **simulé** : rien n'est envoyé, payé ni enregistré ailleurs que dans le navigateur.
+> La réservation des prestations se fait désormais **sur le site** (`reservation.html`), en **démonstration** : prestations, tarifs et durées sont réels (Square), les créneaux sont fictifs et aucun rendez-vous n'est enregistré. La page de réservation Square réelle reste accessible depuis le parcours, et la carte cadeau ouvre toujours Square. Tout le reste (réservation de formation, devis, boutique, espace élève) est **simulé** : rien n'est envoyé, payé ni enregistré ailleurs que dans le navigateur.
 
 ## Pages
 
@@ -12,7 +12,8 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 |---|---|
 | `index.html` | Accueil |
 | `maison.html` | L'institut et l'histoire de la fondatrice |
-| `prestations.html` | Prestations et tarifs (liens de réservation Square réels) |
+| `prestations.html` | Prestations et tarifs (chaque « Réserver » ouvre le parcours du site) |
+| `reservation.html` | Parcours de réservation intégré (démonstration) : prestations → date et heure → coordonnées → récapitulatif |
 | `formations.html` / `formation.html?id=…` | Formations de groupe, avec une fiche par formule |
 | `coaching.html` | Coaching privé et formulaire de devis (démo) |
 | `galerie.html` | Galerie filtrable avec visionneuse |
@@ -21,7 +22,22 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 | `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
 | `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
 
-## Version 5 — haute couture (direction actuelle)
+## Version 6 — réservation intégrée (direction actuelle)
+
+- **Parcours de réservation sur le site** (`reservation.html`) :
+  - choix des prestations par catégorie, avec variantes, prix et durées réels, bouton « Ajouter » puis « Suivant » ;
+  - calendrier sur mesure, prochaines disponibilités, créneaux du matin et de l'après-midi, liste d'attente ;
+  - coordonnées, récapitulatif avec les règles réelles du compte Square, confirmation.
+
+  Les créneaux sont **fictifs** et aucun rendez-vous n'est enregistré : c'est indiqué à chaque étape.
+- **Prête pour Square.** La structure technique (`assets/js/booking/providers.js`, réglage `JM.site.reservation` dans `site.js`) permet de brancher l'API Square plus tard sans refaire l'interface. Voir `docs/connexion-square.md`.
+- **Accueil.**
+  - Mains redétourées : manche supprimée entre le pouce et l'index, bords nets, image agrandie et éclaircie sans retoucher les ongles.
+  - Nouvelle ouverture « dévoilement » : un filet se trace, les lettres s'élèvent, les mains apparaissent sous une arche, puis un reflet satiné passe sur les ongles. Le logo et les mains ne bougent plus au défilement, et le texte d'accroche ne disparaît plus.
+- **Réalisations.** Curseur « Voir » à ressort (étirement selon la vitesse, rebond d'une photo à l'autre), zoom plus marqué au survol.
+- **Tarifs de l'accueil.** Aperçu photo en forme d'ongle amande : chaque photo se pose de bas en haut comme un vernis, et un filet suit la photo. La capsule « Réserver » reste visible sur chaque ligne.
+
+## Version 5 — haute couture
 
 Nouvelle direction artistique complète, contenus et fonctionnalités inchangés.
 
