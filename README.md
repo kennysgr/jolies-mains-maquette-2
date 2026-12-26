@@ -21,6 +21,22 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 | `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
 | `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
 
+## Version 5 — haute couture (direction actuelle)
+
+Nouvelle direction artistique complète, contenus et fonctionnalités inchangés.
+
+- Palette beige lumineux (`#F2E9E0`) et chocolat (`#3A2219`) ; plus de bordeaux ni d'effet gravé.
+- Accueil : mains détourées (`assets/img/v5/mains.webp`) au premier plan, devant le logo
+  « JOLIES MAINS » en très grand ; sur téléphone le logo passe sur deux lignes.
+- Typographie : Bodoni Moda variable (taille optique, OFL) pour les titres, Jost pour le texte.
+- Animations : apparition du logo lettre par lettre, parallaxe des mains à la souris et au
+  défilement, manifeste qui s'allume mot à mot, réalisations en défilement horizontal,
+  survol des tarifs avec aperçu photo, menu plein écran, rideau chocolat entre les pages,
+  curseur personnalisé (souris uniquement). Tout est désactivé si l'appareil demande moins
+  d'animations.
+- Styles : `assets/css/v5.css` (remplace `v4.css`, conservé mais inutilisé).
+- Point de restauration de la version précédente : branche `v4-stable`.
+
 ## Version 2
 
 - Styles V2 dans `assets/css/v2.css`, chargé après `style.css` sur toutes les pages.

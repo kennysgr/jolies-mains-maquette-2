@@ -8,7 +8,7 @@
 
   if (!f) {
     document.title = "Formation introuvable — Jolies Mains";
-    root.innerHTML = '<header class="page-hero page-hero--dark"><div class="container">' +
+    root.innerHTML = '<header class="page-hero"><div class="container">' +
       '<p class="eyebrow">Formations</p><h1 class="h1 page-hero__title">Formation <span class="italic">introuvable</span></h1>' +
       '<p class="lead muted">Cette formation n\'existe pas ou a été renommée.</p>' +
       '<div class="btn-row" style="margin-top:2rem"><a class="btn btn--light" href="formations.html">Voir toutes les formations</a></div></div></header>';
@@ -29,7 +29,7 @@
   }).join("");
 
   root.innerHTML =
-    '<header class="page-hero page-hero--dark">' +
+    '<header class="page-hero">' +
       '<div class="container page-hero__grid">' +
         '<div>' +
           '<nav class="breadcrumb" aria-label="Fil d\'Ariane"><a href="index.html">Accueil</a><span class="breadcrumb__sep" aria-hidden="true"></span><a href="formations.html">Formations</a><span class="breadcrumb__sep" aria-hidden="true"></span><span>' + JM.esc(f.niveau) + '</span></nav>' +
