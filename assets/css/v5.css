@@ -721,3 +721,12 @@ body { font-variation-settings: "opsz" 16; }
   .h5-hero__intro { max-width: 34vw; }
 }
 .h5-hero__ctas .btn--ghost { background-color: rgba(242, 233, 224, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* Italiques des titres animés : marge pour la dernière lettre penchée */
+[data-split] .w { padding-right: 0.14em; margin-right: -0.14em; }
+.h1 .italic, .h2 .italic, .page-hero__title .italic { padding-right: 0.08em; }
+.cursor:not(.is-on) { display: none; }
+@media (max-width: 360px) {
+  .h2 { font-size: 2.15rem; }
+  .h1, .page-hero__title { font-size: 2.8rem; }
+  .h1, .h2 { overflow-wrap: anywhere; hyphens: auto; }
+}
