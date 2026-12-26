@@ -700,3 +700,24 @@ body { font-variation-settings: "opsz" 16; }
 .page-hero .btn--ghost-light:hover, .section:not(.theme-dark):not(.theme-deep):not(.theme-bordeaux) .btn--ghost-light:hover { color: var(--ivoire); }
 .page-hero .placeholder { height: 100%; }
 .page-hero .link-arrow, .page-hero .breadcrumb a { color: inherit; }
+
+/* Téléphones : les mains remontent toujours devant la ligne MAINS */
+@media (max-width: 899px) {
+  .h5-hero__hands img { height: min(80svh, 150vw); }
+  .menu__link { min-height: 46px; align-items: center; }
+}
+@media (max-width: 899px) and (max-aspect-ratio: 1/2) {
+  .h5-hero__hands img { height: min(74svh, 160vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal].is-visible { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 899px) {
+  .h5-hero__hands img { height: min(75svh, 142vw); }
+}
+/* Écrans d'ordinateur étroits : les mains se décalent pour laisser respirer le texte */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .h5-hero__hands { left: 61%; }
+  .h5-hero__intro { max-width: 34vw; }
+}
+.h5-hero__ctas .btn--ghost { background-color: rgba(242, 233, 224, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
