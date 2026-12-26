@@ -12,8 +12,8 @@
   }).join("") + '<a class="chip" href="#actualite">Actualité &amp; carte cadeau</a>';
 
   function bookBtn(s, cls) {
-    return '<a class="btn btn--sm ' + (cls || "") + '" href="' + JM.squareLink(s.squareId) + '" target="_blank" rel="noopener" ' +
-      'aria-label="Réserver « ' + JM.esc(s.nom) + ' » sur Square (nouvel onglet)">Réserver ' + ext + '</a>';
+    return '<a class="btn btn--sm ' + (cls || "") + '" href="' + JM.bookingUrl(s.squareId) + '" ' +
+      'aria-label="Réserver « ' + JM.esc(s.nom) + ' »">Réserver</a>';
   }
 
   function variants(s) {
@@ -65,7 +65,7 @@
       '<p class="muted">' + JM.esc(A.offre.intro) + '</p>' +
       '<ul class="list-almond">' + A.offre.points.map(function (p) { return "<li>" + JM.esc(p) + "</li>"; }).join("") + '</ul>' +
       '<p class="muted small">' + JM.esc(A.offre.note) + '</p>' +
-      '<div class="btn-row"><a class="btn btn--light btn--sm" href="' + JM.squareLink(A.offre.squareId) + '" target="_blank" rel="noopener" aria-label="Voir l\'offre de Noël sur Square (nouvel onglet)">Voir l\'offre sur Square ' + ext + '</a></div>' +
+      '<div class="btn-row"><a class="btn btn--light btn--sm" href="' + JM.bookingUrl(A.offre.squareId) + '">Réserver l\'offre</a></div>' +
     '</article>');
   }
   extras.push('<article class="extra-card" data-reveal data-reveal-delay="1">' +

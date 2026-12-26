@@ -71,7 +71,7 @@
             fact("Certificat", "Oui, en fin de formation") +
           '</div>' +
           '<button class="btn btn--block" type="button" data-book="' + f.id + '">Réserver ma place</button>' +
-          '<a class="btn btn--ghost btn--block btn--sm" href="' + JM.squareLink(JM.infoFormation.squareId) + '" target="_blank" rel="noopener" aria-label="Réserver un appel d\'information gratuit sur Square (nouvel onglet)">Appel d\'information gratuit ' + JM.icon("external") + '</a>' +
+          '<a class="btn btn--ghost btn--block btn--sm" href="' + JM.bookingUrl(JM.infoFormation.squareId) + '">Appel d\'information gratuit</a>' +
         '</div>' +
       '</aside>' +
     '</div></section>';

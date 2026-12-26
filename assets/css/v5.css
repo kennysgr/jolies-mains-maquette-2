@@ -730,3 +730,164 @@ body { font-variation-settings: "opsz" 16; }
   .h1, .page-hero__title { font-size: 2.8rem; }
   .h1, .h2 { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* ==========================================================================
+   V6 — OUVERTURE « LE DÉVOILEMENT »
+   Les plans ne bougent plus : un filet se trace, chaque lettre s'élève de ce
+   filet comme d'une fente, les mains se dévoilent par une arche qui s'ouvre,
+   puis un reflet satiné glisse sur les ongles. Sur ordinateur, un halo de
+   lumière suit la souris sur les mains. Rien ne disparaît au défilement.
+   ========================================================================== */
+.h5-hero__logo, .h5-hero__hands { transform: none; }
+.h5-hero__hands { transform: translateX(-50%); }
+.h5-hero__foot { opacity: 1; }
+.h5-hero__logo { flex-direction: column; align-items: center; }
+.h5-hero__rule {
+  display: block; width: min(97vw, 1900px); height: 1px; margin-top: clamp(0.4rem, 1.2vw, 1.2rem);
+  background: var(--espresso); transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
+}
+.h5-hero .lg-l { transform-box: fill-box; }
+.js .h5-hero .lg-l { opacity: 0; transform: translateY(100%); clip-path: inset(0 0 100% 0); transition: none; }
+.js .h5-hero.is-in .lg-l { animation: jmRise 1.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.55s + var(--i) * 70ms); }
+.js .h5-hero.is-in .h5-hero__rule { animation: jmRule 2.6s cubic-bezier(0.65, 0, 0.35, 1) both 0.1s; }
+@keyframes jmRise {
+  0% { opacity: 0; transform: translateY(100%); clip-path: inset(0 0 100% 0); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes jmRule {
+  0% { transform: scaleX(0); opacity: 1; transform-origin: 0 50%; }
+  38% { transform: scaleX(1); opacity: 1; transform-origin: 0 50%; }
+  62% { transform: scaleX(1); opacity: 1; transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); opacity: 0; transform-origin: 100% 50%; }
+}
+
+/* Les mains : ouverture en arche depuis le bas, du flou au net */
+.js .h5-hero__hands img { opacity: 1; transform: none; filter: none; transition: none; clip-path: ellipse(0% 0% at 50% 100%); }
+.js .h5-hero.is-in .h5-hero__hands img { animation: jmArch 2s cubic-bezier(0.7, 0, 0.2, 1) both 1.15s; }
+@keyframes jmArch {
+  0% { clip-path: ellipse(0% 0% at 50% 100%); transform: scale(1.08); filter: blur(10px) brightness(1.08); }
+  60% { filter: blur(0) brightness(1.03); }
+  100% { clip-path: ellipse(120% 150% at 50% 100%); transform: none; filter: none; }
+}
+/* Reflet satiné : passe une fois à l'arrivée puis, très discrètement, toutes les 9 s */
+.h5-hero__sheen, .h5-hero__glow {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url("../img/v5/mains-sm.webp") center / 100% 100% no-repeat; mask: url("../img/v5/mains-sm.webp") center / 100% 100% no-repeat;
+}
+.h5-hero__sheen {
+  background: linear-gradient(115deg, transparent 0 38%, rgba(255, 248, 236, 0) 40%, rgba(255, 248, 236, 0.55) 48%, rgba(255, 236, 200, 0.75) 50%, rgba(255, 248, 236, 0.55) 52%, rgba(255, 248, 236, 0) 60%, transparent 62% 100%) no-repeat;
+  background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: soft-light; opacity: 0;
+}
+.js .h5-hero.is-in .h5-hero__sheen { animation: jmSheen 9s cubic-bezier(0.45, 0, 0.2, 1) 3.1s infinite; }
+@keyframes jmSheen {
+  0% { background-position: 130% 0; opacity: 1; }
+  22% { background-position: -30% 0; opacity: 1; }
+  23%, 100% { background-position: -30% 0; opacity: 0; }
+}
+.h5-hero__glow {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 244, 228, 0.7), rgba(255, 244, 228, 0) 22%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.8s var(--ease);
+}
+.h5-hero__hands.is-lit .h5-hero__glow { opacity: 1; }
+/* Le texte et les boutons arrivent après les mains, puis restent */
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(1) { transition-delay: 2.3s; }
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(2) { transition-delay: 2.42s; }
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(3) { transition-delay: 2.54s; }
+.js .h5-hero.is-in .h5-hero__scroll { transition-delay: 2.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .h5-hero .lg-l, .js .h5-hero.is-in .lg-l { opacity: 1; transform: none; clip-path: none; animation: none; }
+  .js .h5-hero__hands img, .js .h5-hero.is-in .h5-hero__hands img { clip-path: none; animation: none; }
+  .h5-hero__rule, .h5-hero__sheen, .h5-hero__glow { display: none; }
+}
+
+/* V6 — curseur à ressort (la taille et l'étirement sont pilotés en JS) */
+.cursor__ring, .cursor.is-link .cursor__ring, .cursor.is-label .cursor__ring, .cursor.is-down .cursor__ring { transform: none; transition: background-color 0.35s, border-color 0.35s; will-change: transform; }
+.cursor.is-link .cursor__ring { background: rgba(58, 34, 25, 0.06); }
+.cursor__label { transform: translate(-50%, -50%) scale(0); translate: none; transition: opacity 0.2s; }
+.cursor.is-label .cursor__label { transition-delay: 0s; }
+/* Réalisations : zoom plus marqué au survol pour lire les détails */
+.h5-tile img { transition: opacity 0.9s var(--ease), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+.h5-tile.is-loaded img { transform: scale(1.02); }
+.h5-tile .w-tile:hover img, .h5-tile .w-tile:focus-visible img { transform: scale(1.18); }
+.g-grid .g-item:hover .gframe__img { transform: scale(1.1); }
+/* Reflet et halo : déplacés au GPU (transform), sans repeindre l'image */
+.h5-hero__sheen { background: none; overflow: hidden; opacity: 1; animation: none !important; }
+.h5-hero__sheen::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 246, 230, 0.6) 46%, rgba(255, 234, 196, 0.85) 50%, rgba(255, 246, 230, 0.6) 54%, transparent 70%);
+  transform: translate3d(-110%, 0, 0); will-change: transform;
+}
+.js .h5-hero.is-in .h5-hero__sheen::before { animation: jmSheen2 9s cubic-bezier(0.45, 0, 0.2, 1) 3.1s infinite; }
+@keyframes jmSheen2 { 0% { transform: translate3d(-110%, 0, 0); } 24%, 100% { transform: translate3d(110%, 0, 0); } }
+.h5-hero__glow { background: none; overflow: hidden; }
+.h5-hero__glow::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 228, 0.75), rgba(255, 244, 228, 0) 68%);
+  transform: translate3d(calc(var(--gxp, 50) * 1% * 100 / 46 - 50%), 0, 0); will-change: transform;
+}
+.h5-hero__glow::before { transform: translate3d(calc(var(--gxpx, 50%) - 50%), calc(var(--gypx, 50%) - 50%), 0); }
+
+/* ==========================================================================
+   V6 — TARIFS : APERÇU « AMANDE »
+   La photo prend la forme d'un ongle amande ; chaque prestation se pose de
+   bas en haut comme une couche de vernis ; un filet la suit avec retard.
+   Le bouton « Réserver » reste dans la ligne, toujours visible.
+   ========================================================================== */
+.h5-prices__float {
+  position: fixed; left: 0; top: 0; z-index: 30; width: 230px; height: 320px; margin: 0;
+  pointer-events: none; opacity: 1; visibility: visible; will-change: transform;
+  transition: none;
+}
+.pf__shape {
+  position: absolute; inset: 0;
+  clip-path: path("M115 0C190 40 230 130 230 205C230 270 180 320 115 320C50 320 0 270 0 205C0 130 40 40 115 0Z");
+  transform: scale(0.2) translateY(40px); opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.45s var(--ease);
+  background: var(--cacao);
+}
+.h5-prices__float.is-on .pf__shape { transform: none; opacity: 1; }
+.h5-prices__float:not(.is-on) .pf__shape { transition: transform 0.6s var(--ease), opacity 0.4s var(--ease); }
+.pf__layer { position: absolute; inset: 0; clip-path: inset(100% 0 0 0 round 0); transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1); }
+.pf__layer.is-in { clip-path: inset(0 0 0 0); }
+.pf__layer img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.35) translateY(6%); transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1), filter 1s var(--ease); }
+.pf__layer.is-in img { transform: scale(1.08); }
+.pf__layer.is-out img { transform: scale(1.02) translateY(-4%); filter: brightness(0.7); }
+/* reflet satiné qui passe à chaque nouvelle photo */
+.pf__layer::after {
+  content: ""; position: absolute; inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 245, 232, 0.55) 50%, transparent 62%);
+  transform: translateX(-60%); opacity: 0;
+}
+.pf__layer.is-in::after { animation: pfGloss 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.35s; }
+@keyframes pfGloss { 0% { transform: translateX(-60%); opacity: 1; } 100% { transform: translateX(60%); opacity: 0; } }
+.pf__ring {
+  position: fixed; left: 0; top: 0; z-index: 29; width: 230px; height: 320px; pointer-events: none; will-change: transform;
+}
+.pf__ring svg { position: absolute; left: -14px; top: -14px; width: 258px; height: 348px; overflow: visible; }
+.pf__ring path {
+  fill: none; stroke: var(--espresso); stroke-width: 1; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.2s var(--ease), stroke 0.4s;
+}
+.pf__ring.is-on path { stroke-dashoffset: 0; }
+.h5-prices:hover .pf__ring path { stroke: var(--greige); }
+
+/* Bouton « Réserver » de la ligne : une capsule fine, pleine au survol */
+.h5-price__go {
+  justify-self: end; gap: 0.6rem; padding: 0.75rem 1.1rem 0.75rem 1.25rem; min-height: 44px;
+  border: 1px solid currentColor; border-radius: 99px; opacity: 0.85;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s, opacity 0.4s, transform 0.6s var(--ease);
+}
+.h5-price__go svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3; transition: transform 0.6s var(--ease); }
+.h5-price__link:hover .h5-price__go, .h5-price__link:focus-visible .h5-price__go { opacity: 1; background: var(--ivoire); border-color: var(--ivoire); color: var(--espresso); }
+.h5-price__link:hover .h5-price__go svg { transform: translateX(3px); }
+@media (max-width: 1100px) {
+  .h5-price__link { grid-template-columns: 2.6rem minmax(0, 1fr) 5rem 6.5rem auto; }
+  .h5-price__go { display: inline-flex; padding: 0.7rem 0.9rem; }
+}
+@media (max-width: 899px) {
+  .h5-price__link { grid-template-columns: 2rem minmax(0, 1fr) auto; grid-template-areas: "num main val" "num dur go"; }
+  .h5-price__go { grid-area: go; min-height: 38px; padding: 0.5rem 0.9rem; font-size: 0.6rem; }
+  .pf__ring { display: none; }
+}
+@media (hover: none) { .pf__ring { display: none; } }

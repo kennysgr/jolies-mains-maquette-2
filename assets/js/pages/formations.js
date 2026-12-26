@@ -43,10 +43,10 @@
   document.getElementById("cards-debutante").innerHTML = JM.formations.filter(function (f) { return f.niveau === "Débutante"; }).map(card).join("");
   document.getElementById("cards-perfectionnement").innerHTML = JM.formations.filter(function (f) { return f.niveau === "Perfectionnement"; }).map(card).join("");
 
-  var call = JM.squareLink(JM.infoFormation.squareId);
+  var call = JM.bookingUrl(JM.infoFormation.squareId);
   ["info-call", "info-call-2"].forEach(function (id) {
     var a = document.getElementById(id);
-    if (a) { a.href = call; a.setAttribute("aria-label", "Réserver un appel d'information gratuit sur Square (nouvel onglet)"); }
+    if (a) { a.href = call; a.removeAttribute("target"); a.removeAttribute("rel"); a.setAttribute("aria-label", "Réserver un appel d'information gratuit"); var ic = a.querySelector("svg"); if (ic) ic.remove(); }
   });
 
   JM.reveal();
