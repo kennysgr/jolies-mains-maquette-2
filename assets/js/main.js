@@ -123,7 +123,7 @@
           '<a class="logo" href="index.html" aria-label="Jolies Mains Institut — retour à l\'accueil">' + JM.logoSVG("wide", "logo__svg") + '</a>' +
           '<nav class="nav-bar" aria-label="Rubriques principales"><ul>' + links + '</ul></nav>' +
           '<div class="header-actions">' +
-            '<a class="header-cta" data-magnetic href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">' +
+            '<a class="header-cta" data-magnetic href="' + JM.bookingUrl() + '" aria-label="Prendre rendez-vous">' +
               '<span class="header-cta__label"><span class="header-cta__more">Prendre rendez-vous</span><span class="header-cta__short">Rendez-vous</span></span>' +
             '</a>' +
             '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-open">' +
@@ -163,7 +163,7 @@
           '<p><a href="' + S.telephoneLien + '">' + S.telephone + '</a> · <a href="mailto:' + S.email + '">' + S.email + '</a></p>' +
           '<p>' + JM.ext(S.instagram.url, "Instagram " + S.instagram.compte) + ' · <a href="maquette.html">Notes de maquette</a></p>' +
         '</div>' +
-        '<a class="btn btn--light" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">Prendre rendez-vous ' + JM.icon("external") + '</a>' +
+        '<a class="btn btn--light" href="' + JM.bookingUrl() + '">Prendre rendez-vous</a>' +
       '</div>' +
       '</div>';
     doc.body.appendChild(el);
@@ -188,7 +188,7 @@
     mount.outerHTML =
       '<footer class="site-footer">' +
         '<div class="container">' +
-          '<a class="footer-cta" href="' + S.square.accueil + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Square (nouvel onglet)">' +
+          '<a class="footer-cta" href="' + JM.bookingUrl() + '">' +
             '<span class="footer-cta__kicker">Institut d\'onglerie · Rennes</span>' +
             '<span class="footer-cta__title" data-split>Prendre <span class="italic">rendez-vous</span></span>' +
             '<span class="footer-cta__arrow" aria-hidden="true">' + JM.icon("arrow") + '</span>' +
@@ -536,7 +536,8 @@
         case "adresse": el.innerHTML = JM.esc(S.adresse.rue) + "<br>" + JM.esc(S.adresse.codePostal + " " + S.adresse.ville); break;
         case "rue": el.textContent = S.adresse.rue; break;
         case "horaires": el.innerHTML = JM.horairesResume(); break;
-        case "square": el.href = S.square.accueil; break;
+        case "square": el.href = JM.bookingUrl(el.getAttribute("data-prestation")); el.removeAttribute("target"); el.removeAttribute("rel"); if (/Square/.test(el.getAttribute("aria-label") || "")) el.removeAttribute("aria-label"); break;
+        case "square-real": el.href = S.square.accueil; break;
         case "carte-cadeau": el.href = S.square.carteCadeau; break;
         case "instagram": el.href = S.instagram.url; break;
         case "itineraire": el.href = S.adresse.itineraire; break;
@@ -606,26 +607,47 @@
     c.className = "cursor"; c.setAttribute("aria-hidden", "true");
     c.innerHTML = '<span class="cursor__ring"></span><span class="cursor__label"></span>';
     doc.body.appendChild(c);
-    var lbl = c.querySelector(".cursor__label");
-    var x = -100, y = -100, cx = -100, cy = -100, raf = null;
-    function loop() {
-      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-      c.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
-      raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : null;
+    var ring = c.querySelector(".cursor__ring"), lbl = c.querySelector(".cursor__label");
+    /* Ressorts : position (léger dépassement), taille (rebond franc) */
+    var x = -100, y = -100, cx = -100, cy = -100, vx = 0, vy = 0;
+    var s = 1, vs = 0, target = 1, raf = null, current = null, last = 0;
+    function step() {
+      vx = (vx + (x - cx) * 0.13) * 0.7; vy = (vy + (y - cy) * 0.13) * 0.7;
+      cx += vx; cy += vy;
+      vs = (vs + (target - s) * 0.13) * 0.76; s += vs;
     }
+    function loop(now) {
+      /* pas fixes de 1/60 s : même ressort quel que soit l'écran (60, 120 Hz…) */
+      var n = last ? Math.min(4, Math.max(1, Math.round((now - last) / 16.7))) : 1;
+      last = now;
+      for (var i = 0; i < n; i++) step();
+      var sp = Math.min(Math.sqrt(vx * vx + vy * vy) / 55, 0.3);
+      var ang = Math.atan2(vy, vx) * 57.2958;
+      c.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      ring.style.transform = "rotate(" + ang.toFixed(1) + "deg) scale(" + (s * (1 + sp)).toFixed(3) + "," + (s * (1 - sp * 0.55)).toFixed(3) + ")";
+      lbl.style.transform = "translate(-50%,-50%) scale(" + Math.max(0, Math.min(1.12, (s - 1.2) / 1.5)).toFixed(3) + ")";
+      var moving = Math.abs(x - cx) + Math.abs(y - cy) + Math.abs(vx) + Math.abs(vy) > 0.2 || Math.abs(target - s) + Math.abs(vs) > 0.002;
+      if (moving) raf = requestAnimationFrame(loop); else { raf = null; last = 0; }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
     doc.addEventListener("mousemove", function (e) {
       x = e.clientX; y = e.clientY;
       c.classList.add("is-on");
-      if (!raf) raf = requestAnimationFrame(loop);
       var t = e.target.closest ? e.target.closest("[data-cursor], a, button, label, input, select, textarea") : null;
       var label = t && t.getAttribute("data-cursor");
       c.classList.toggle("is-link", !!t && !label);
       c.classList.toggle("is-label", !!label);
+      target = label ? 2.7 : (t ? 1.5 : 1);
+      if (c.classList.contains("is-down")) target *= 0.82;
+      /* d'une photo à l'autre : le cercle se contracte puis rebondit */
+      if (label && current && t !== current) vs -= 0.55;
+      current = label ? t : null;
       if (label && lbl.textContent !== label) lbl.textContent = label;
+      kick();
     }, { passive: true });
     doc.addEventListener("mouseleave", function () { c.classList.remove("is-on"); });
-    doc.addEventListener("mousedown", function () { c.classList.add("is-down"); });
-    doc.addEventListener("mouseup", function () { c.classList.remove("is-down"); });
+    doc.addEventListener("mousedown", function () { c.classList.add("is-down"); target *= 0.82; vs -= 0.2; kick(); });
+    doc.addEventListener("mouseup", function () { c.classList.remove("is-down"); target /= 0.82; vs += 0.25; kick(); });
   }
 
   /* Boutons aimantés (souris uniquement) */

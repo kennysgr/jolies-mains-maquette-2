@@ -57,3 +57,20 @@ JM.site = {
 JM.squareLink = function (id) {
   return id ? JM.site.square.prestationBase + id : JM.site.square.accueil;
 };
+
+/* --------------------------------------------------------------------------
+   Réservation intégrée au site
+   - mode "demo"   : parcours complet, créneaux fictifs, rien n'est enregistré.
+   - mode "square" : le parcours interroge l'API Square via un petit relais
+                     sécurisé (adresse dans "relais"). Voir docs/connexion-square.md.
+   Tant que la connexion n'est pas autorisée par l'institut, laisser "demo".
+   -------------------------------------------------------------------------- */
+JM.site.reservation = {
+  mode: "demo",
+  relais: ""
+};
+
+/* Lien vers le parcours de réservation du site (optionnellement une prestation). */
+JM.bookingUrl = function (serviceId) {
+  return "reservation.html" + (serviceId ? "?prestation=" + encodeURIComponent(serviceId) : "");
+};

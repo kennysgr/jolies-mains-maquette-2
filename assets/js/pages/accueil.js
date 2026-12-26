@@ -1,7 +1,8 @@
 /* ==========================================================================
    JOLIES MAINS — Accueil (V5, direction « magazine de haute couture »)
-   - Ouverture : le logo géant se dessine lettre à lettre, les mains détourées
-     montent au premier plan et le masquent en partie (profondeur)
+   - Ouverture : un filet se trace, les lettres du logo s'élèvent de ce filet,
+     les mains se dévoilent par une ouverture en arche puis un reflet satiné
+     glisse sur les ongles ; aucun élément ne disparaît au défilement
    - Manifeste révélé mot à mot au défilement
    - Réalisations : défilement horizontal épinglé (ordinateur), glissé natif (téléphone)
    - Prestations (données Square) avec aperçu photo qui suit la souris
@@ -24,32 +25,24 @@
     if (img && img.decode) img.decode().then(start, start); else start();
     setTimeout(start, 900); /* sécurité : l'ouverture se joue même si l'image tarde */
 
-    if (!reduce) {
-      /* Profondeur : la souris déplace le logo et les mains en sens opposés */
-      var mx = 0, my = 0, tx = 0, ty = 0, raf = null;
-      var loop = function () {
-        tx += (mx - tx) * 0.07; ty += (my - ty) * 0.07;
-        hero.style.setProperty("--mx", tx.toFixed(4));
-        hero.style.setProperty("--my", ty.toFixed(4));
-        raf = (Math.abs(mx - tx) + Math.abs(my - ty) > 0.0005) ? requestAnimationFrame(loop) : null;
+    /* Lumière : sur ordinateur, un halo satiné suit la souris sur les ongles
+       (les plans ne bougent pas, seule la lumière se déplace) */
+    var hands = hero.querySelector(".h5-hero__hands");
+    if (!reduce && fine && hands) {
+      var gx = 50, gy = 50, cx = 50, cy = 50, graf = null, hw = 1, hh = 1;
+      var glowLoop = function () {
+        cx += (gx - cx) * 0.12; cy += (gy - cy) * 0.12;
+        hands.style.setProperty("--gxpx", (cx * hw / 100).toFixed(1) + "px");
+        hands.style.setProperty("--gypx", (cy * hh / 100).toFixed(1) + "px");
+        graf = (Math.abs(gx - cx) + Math.abs(gy - cy) > 0.05) ? requestAnimationFrame(glowLoop) : null;
       };
-      if (fine) {
-        hero.addEventListener("mousemove", function (e) {
-          var r = hero.getBoundingClientRect();
-          mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
-          if (!raf) raf = requestAnimationFrame(loop);
-        });
-        hero.addEventListener("mouseleave", function () { mx = 0; my = 0; if (!raf) raf = requestAnimationFrame(loop); });
-      }
-      /* Défilement : les plans se séparent quand on quitte l'ouverture */
-      var ht = false;
-      var paintHero = function () {
-        ht = false;
-        var p = Math.min(1, Math.max(0, win.scrollY / (hero.offsetHeight || 1)));
-        hero.style.setProperty("--hs", p.toFixed(4));
-      };
-      win.addEventListener("scroll", function () { if (!ht) { ht = true; requestAnimationFrame(paintHero); } }, { passive: true });
-      paintHero();
+      hero.addEventListener("pointermove", function (e) {
+        var r = hands.getBoundingClientRect(); hw = r.width; hh = r.height;
+        gx = (e.clientX - r.left) / r.width * 100; gy = (e.clientY - r.top) / r.height * 100;
+        hands.classList.add("is-lit");
+        if (!graf) graf = requestAnimationFrame(glowLoop);
+      });
+      hero.addEventListener("pointerleave", function () { hands.classList.remove("is-lit"); });
     }
   }
 
@@ -175,36 +168,72 @@
     });
     plist.innerHTML = rows.slice(0, 6).map(function (r, i) {
       return '<li class="h5-price" data-reveal style="--i:' + i + '">' +
-        '<a class="h5-price__link" href="' + JM.squareLink(r.s.squareId) + '" target="_blank" rel="noopener" data-img="assets/img/realisations/' + (r.s.image || "nail-art") + '-sm.webp" data-cursor="Réserver" aria-label="Réserver : ' + JM.esc(r.s.nom) + ', ' + (r.multi ? "dès " : "") + JM.esc(r.v.prix) + ' (Square, nouvel onglet)">' +
+        '<a class="h5-price__link" href="' + JM.bookingUrl(r.s.squareId) + '" data-img="assets/img/realisations/' + (r.s.image || "nail-art") + '-sm.webp" aria-label="Réserver : ' + JM.esc(r.s.nom) + ', ' + (r.multi ? "dès " : "") + JM.esc(r.v.prix) + '">' +
           '<span class="h5-price__num">' + String(i + 1).padStart(2, "0") + '</span>' +
           '<span class="h5-price__main"><span class="h5-price__cat">' + JM.esc(r.cat) + '</span><span class="h5-price__name">' + JM.title(r.s.nom) + '</span></span>' +
           '<span class="h5-price__dur">' + JM.esc(r.v.duree) + '</span>' +
           '<span class="h5-price__val">' + (r.multi ? '<small>dès</small> ' : "") + JM.esc(r.v.prix) + '</span>' +
-          '<span class="h5-price__go">Réserver ' + JM.icon("external") + '</span>' +
+          '<span class="h5-price__go"><span>Réserver</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>' +
         '</a></li>';
     }).join("");
-    /* Aperçu photo qui suit la souris (ordinateur) */
+    /* Aperçu « amande » (ordinateur) : la photo prend la forme d'un ongle,
+       chaque nouvelle prestation se pose de bas en haut comme un vernis,
+       un filet suit avec un léger retard. Le bouton « Réserver » de la
+       ligne reste toujours dégagé. */
     var fl = doc.getElementById("price-float");
     if (fl && fine && !reduce) {
-      var fimg = fl.querySelector("img");
-      var fx = 0, fy = 0, cx = 0, cy = 0, fr = null;
+      var ALM = "M115 0C190 40 230 130 230 205C230 270 180 320 115 320C50 320 0 270 0 205C0 130 40 40 115 0Z";
+      fl.innerHTML = '<div class="pf__shape"></div>';
+      var shape = fl.firstChild;
+      var ring = doc.createElement("div");
+      ring.className = "pf__ring"; ring.setAttribute("aria-hidden", "true");
+      ring.innerHTML = '<svg viewBox="-14 -14 258 348"><path d="' + ALM + '"/></svg>';
+      fl.parentNode.appendChild(ring);
+      var W = 230, H = 320;
+      var tx = 0, ty = 0, px = 0, py = 0, rx = 0, ry = 0, vx = 0, tilt = 0, fr = null, curSrc = "", primed = false, active = false;
+      var place = function (e, a) {
+        var row = a.getBoundingClientRect(), stop = a.querySelector(".h5-price__val") || a.querySelector(".h5-price__go");
+        var maxX = (stop ? stop.getBoundingClientRect().left : row.right) - W / 2 - 24;
+        tx = Math.max(row.left + W / 2 + 10, Math.min(e.clientX + W * 0.42, maxX));
+        ty = e.clientY - H * 0.18;
+      };
       var floop = function () {
-        cx += (fx - cx) * 0.14; cy += (fy - cy) * 0.14;
-        fl.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0) rotate(" + ((fx - cx) * 0.04).toFixed(2) + "deg)";
-        fr = (Math.abs(fx - cx) + Math.abs(fy - cy) > 0.4) ? requestAnimationFrame(floop) : null;
+        var dx = tx - px; vx = dx;
+        px += dx * 0.15; py += (ty - py) * 0.15;
+        rx += (tx - rx) * 0.085; ry += (ty - ry) * 0.085;
+        tilt += (Math.max(-9, Math.min(9, dx * 0.09)) - tilt) * 0.2;
+        fl.style.transform = "translate3d(" + (px - W / 2).toFixed(1) + "px," + (py - H / 2).toFixed(1) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+        ring.style.transform = "translate3d(" + (rx - W / 2).toFixed(1) + "px," + (ry - H / 2).toFixed(1) + "px,0) rotate(" + (tilt * 1.6).toFixed(2) + "deg)";
+        var moving = Math.abs(tx - px) + Math.abs(ty - py) + Math.abs(tx - rx) + Math.abs(ty - ry) + Math.abs(tilt) > 0.3;
+        fr = moving ? requestAnimationFrame(floop) : null;
+      };
+      var setImage = function (src) {
+        if (src === curSrc) return;
+        curSrc = src;
+        var layer = doc.createElement("div");
+        layer.className = "pf__layer";
+        layer.innerHTML = '<img alt="" src="' + src + '" decoding="async">';
+        shape.appendChild(layer);
+        shape.querySelectorAll(".pf__layer.is-in").forEach(function (old) { old.classList.add("is-out"); });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add("is-in"); }); });
+        var all = shape.querySelectorAll(".pf__layer");
+        if (all.length > 3) all[0].remove();
+        setTimeout(function () { if (layer.classList.contains("is-in")) shape.querySelectorAll(".pf__layer.is-out").forEach(function (o) { if (o !== layer && o.compareDocumentPosition(layer) & 4) o.remove(); }); }, 1100);
       };
       plist.addEventListener("mousemove", function (e) {
-        fx = e.clientX; fy = e.clientY;
+        var a = e.target.closest(".h5-price__link"); if (!a) return;
+        place(e, a);
+        if (!active) { px = rx = tx; py = ry = ty; active = true; }
         if (!fr) fr = requestAnimationFrame(floop);
       });
       plist.addEventListener("mouseover", function (e) {
         var a = e.target.closest(".h5-price__link");
         if (!a) return;
-        var src = a.getAttribute("data-img");
-        if (fimg.getAttribute("src") !== src) fimg.src = src;
-        fl.classList.add("is-on");
+        if (!primed) { primed = true; plist.querySelectorAll("[data-img]").forEach(function (l) { var im = new Image(); im.src = l.getAttribute("data-img"); }); }
+        setImage(a.getAttribute("data-img"));
+        fl.classList.add("is-on"); ring.classList.add("is-on");
       });
-      plist.addEventListener("mouseleave", function () { fl.classList.remove("is-on"); });
+      plist.addEventListener("mouseleave", function () { fl.classList.remove("is-on"); ring.classList.remove("is-on"); active = false; });
     }
   }
 
