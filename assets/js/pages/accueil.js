@@ -144,9 +144,9 @@
   var carte = doc.getElementById("carte-page");
   if (carte && JM.reservation) {
     var CHAP = [
-      { id: "poses", img: "jade/carre-french-classique" },
-      { id: "manucures", img: "jade/court-bordeaux" },
-      { id: "deposes", img: "jade/amande-laiteuse" },
+      { id: "poses", img: "jade-portrait/geste-pinceau-french" },
+      { id: "manucures", img: "jade-portrait/geste-ciseaux" },
+      { id: "deposes", img: "jade-portrait/geste-cliente-lampe" },
       { id: "supplements", img: "jade/amande-lignes-perles" },
       { id: "spray-tan", img: "realisations/spray-tan" }
     ];

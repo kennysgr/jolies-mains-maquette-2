@@ -22,7 +22,17 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 | `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
 | `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
 
-## Version 7 — carte éditoriale et galerie complète (direction actuelle)
+## Version 8 — « Jade » (direction actuelle)
+
+- Refonte visuelle complète, inspirée des grandes maisons et des magazines de haute couture : le site est centré sur Jade et raconté à la première personne.
+- Palette beige et taupe clairs, touches de chocolat ; typographies Italiana, Manrope et Cormorant Garamond (OFL, hébergées dans `assets/fonts/`). Nouvelle feuille `assets/css/v8.css`, chargée en dernier sur toutes les pages.
+- Accueil : couverture avec le portrait de Jade, manifeste, « Mon histoire » (photo épinglée qui suit le récit), réalisations, « Mes clientes » (vidéo), la carte des prestations avec les prix Square, l'institut, « Transmettre » (formations et coaching), venir à l'institut.
+- Page « Mon histoire » (`maison.html`) : texte officiel inchangé, mis en page comme une lettre, avec les portraits de Jade et les photos de l'institut.
+- Médias reçus : 29 photos dans `assets/img/jade-portrait/`, 2 vidéos (`geste-manucure`, `supports-formation`).
+- Toutes les fonctionnalités sont conservées (réservation de démonstration, galerie, formations, coaching, boutique et espace élève de démonstration, FAQ, contact).
+- Point de restauration de la V7 : branche `v7-stable`.
+
+## Version 7 — carte éditoriale et galerie complète
 
 - **Halo lumineux** qui suit la souris sur tout le site (désactivé au toucher et en mouvement réduit) ; reflet et ligne lumineuse retirés de la photo des mains.
 - **Mains détourées** plus nettement, une partie de la manche est conservée.

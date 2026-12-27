@@ -61,7 +61,7 @@
     { id: "galerie", label: "Galerie", href: "galerie.html" },
     { id: "formations", label: "Formations", href: "formations.html" },
     { id: "coaching", label: "Coaching privé", href: "coaching.html" },
-    { id: "maison", label: "L'Institut", href: "maison.html" },
+    { id: "maison", label: "Mon histoire", href: "maison.html" },
     { id: "faq", label: "FAQ", href: "faq.html" },
     { id: "contact", label: "Contact", href: "contact.html" },
     { id: "boutique", label: "Boutique digitale", href: "boutique.html" }
@@ -73,22 +73,22 @@
 
   /* Barre principale (V5) : quatre rubriques, le reste dans le menu complet */
   var BAR = [
+    { id: "maison", label: "Mon histoire", href: "maison.html" },
+    { id: "galerie", label: "Réalisations", href: "galerie.html" },
     { id: "prestations", label: "Prestations", href: "prestations.html" },
-    { id: "galerie", label: "Galerie", href: "galerie.html" },
-    { id: "formations", label: "Formations", href: "formations.html" },
-    { id: "maison", label: "L'Institut", href: "maison.html" }
+    { id: "formations", label: "Formations", href: "formations.html" }
   ];
   /* Visuel affiché dans le menu au survol de chaque rubrique */
   var MENU_IMG = {
-    accueil: "assets/img/jade/amande-fleurs-chocolat-or-sm.webp",
-    prestations: "assets/img/realisations/pose-americaine-sm.webp",
+    accueil: "assets/img/jade-portrait/jade-terrasse-face-sm.webp",
+    prestations: "assets/img/jade-portrait/geste-pinceau-french-sm.webp",
     galerie: "assets/img/jade/stiletto-leopard-or-sm.webp",
-    formations: "assets/img/realisations/formation-atelier-sm.webp",
-    coaching: "assets/img/realisations/gainage-sm.webp",
-    maison: "assets/img/jade/amande-nude-nacre-sm.webp",
-    faq: "assets/img/jade/french-carree-blanche-sm.webp",
-    contact: "assets/img/jade/amande-french-pois-sm.webp",
-    boutique: "assets/img/realisations/nail-art-sm.webp"
+    formations: "assets/img/jade-portrait/jade-studio-formation-sm.webp",
+    coaching: "assets/img/jade-portrait/formation-coaching-3-sm.webp",
+    maison: "assets/img/jade-portrait/jade-terrasse-regard-sm.webp",
+    faq: "assets/img/jade-portrait/institut-salon-attente-sm.webp",
+    contact: "assets/img/jade-portrait/institut-enseigne-sm.webp",
+    boutique: "assets/img/jade-portrait/jade-bureau-lunettes-sm.webp"
   };
 
   /* Logo vectoriel « JOLIES MAINS » (tracés officiels, lettre par lettre).
@@ -196,7 +196,7 @@
           '<div class="footer__grid">' +
             '<div><h2 class="footer__title">L\'institut</h2><ul class="footer__list">' +
               '<li><a href="prestations.html">Prestations et tarifs</a></li><li><a href="galerie.html">Galerie</a></li>' +
-              '<li><a href="maison.html">L\'Institut</a></li><li><a href="maison.html#fondatrice">La fondatrice</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
+              '<li><a href="maison.html">Mon histoire</a></li><li><a href="index.html#institut">L\'institut</a></li><li><a href="faq.html">Questions fréquentes</a></li>' +
               '<li>' + JM.ext(S.square.carteCadeau, "Carte cadeau") + '</li>' +
             '</ul></div>' +
             '<div><h2 class="footer__title">Se former</h2><ul class="footer__list">' +
