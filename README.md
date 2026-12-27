@@ -22,7 +22,17 @@ Site 100 % statique (HTML, CSS, JavaScript), sans serveur ni outil de compilatio
 | `faq.html`, `contact.html`, `mentions-legales.html` | FAQ, contact, mentions légales (à compléter) |
 | `maquette.html` | Notes de maquette : réel / démo, contenus attendus |
 
-## Version 6 — réservation intégrée (direction actuelle)
+## Version 7 — carte éditoriale et galerie complète (direction actuelle)
+
+- **Halo lumineux** qui suit la souris sur tout le site (désactivé au toucher et en mouvement réduit) ; reflet et ligne lumineuse retirés de la photo des mains.
+- **Mains détourées** plus nettement, une partie de la manche est conservée.
+- **Typographie unique** sur tout le site : Imbue (titres, accents, monogramme) et Jost (texte courant).
+- **Dates retirées** (« Mars 2023 », « Novembre 2023 »…) partout sauf dans la section L'Institut ; animation d'ouverture supprimée.
+- **« Choisissez, réservez » en carte de luxe** : photo d'ongles à côté, chapitres, catégories, noms, durées et prix réels Square ; la sélection mène au choix de la date dans le parcours de réservation (démonstration).
+- **Galerie** : toutes les photos et vidéos de réalisations reçues de Jade sont intégrées (doublons écartés), avec titres et légendes descriptifs.
+- Point de restauration de la V6 : branche `v6-stable`.
+
+## Version 6 — réservation intégrée
 
 - **Parcours de réservation sur le site** (`reservation.html`) :
   - choix des prestations par catégorie, avec variantes, prix et durées réels, bouton « Ajouter » puis « Suivant » ;

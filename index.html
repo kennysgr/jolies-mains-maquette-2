@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F1E8DF">
   <link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/bodoni-moda-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/imbue-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/style.css">
@@ -27,12 +27,9 @@
       <h1 class="sr-only" id="hero-title">Jolies Mains — Institut d'onglerie à Rennes</h1>
       <div class="h5-hero__logo" aria-hidden="true">
         <div class="h5-hero__logo-in" id="hero-logo"></div>
-        <span class="h5-hero__rule"></span>
       </div>
       <div class="h5-hero__hands">
-        <img src="assets/img/v5/mains.webp" srcset="assets/img/v5/mains-sm.webp 931w, assets/img/v5/mains.webp 1489w" sizes="(max-width: 899px) 100vw, 46vw" width="1489" height="2000" alt="Deux mains aux ongles amande nude, ornés de fleurs chocolat, de lignes et d'anneaux dorés" fetchpriority="high" decoding="async">
-        <span class="h5-hero__sheen" aria-hidden="true"></span>
-        <span class="h5-hero__glow" aria-hidden="true"></span>
+        <img src="assets/img/v5/mains.webp" srcset="assets/img/v5/mains-sm.webp 975w, assets/img/v5/mains.webp 1560w" sizes="(max-width: 899px) 100vw, 46vw" width="1560" height="1992" alt="Deux mains aux ongles amande nude, ornés de fleurs chocolat, de lignes et d'anneaux dorés" fetchpriority="high" decoding="async">
       </div>
       <div class="container h5-hero__foot">
         <div class="h5-hero__intro">
@@ -52,10 +49,10 @@
       <div class="container">
         <p class="kicker" data-reveal><span>N° 01</span>La maison</p>
         <h2 class="sr-only" id="manifest-title">L'institut Jolies Mains</h2>
-        <p class="h5-manifest__text" data-words>Poses, nail art, soins des mains <span class="italic">et formations&nbsp;:</span> un institut d'onglerie ouvert à Rennes en novembre 2023, où chaque main est traitée comme une pièce unique.</p>
+        <p class="h5-manifest__text" data-words>Poses, nail art, soins des mains <span class="italic">et formations&nbsp;:</span> un institut d'onglerie à Rennes, où chaque main est traitée comme une pièce unique.</p>
         <dl class="h5-manifest__facts">
-          <div data-reveal><dt>Mars 2023</dt><dd>Le lancement</dd></div>
-          <div data-reveal data-reveal-delay="1"><dt>Nov. 2023</dt><dd>L'ouverture de l'institut</dd></div>
+          <div data-reveal><dt>Poses &amp; nail art</dt><dd>Prestations à l'institut</dd></div>
+          <div data-reveal data-reveal-delay="1"><dt>Formations</dt><dd>Débutantes &amp; perfectionnement</dd></div>
           <div data-reveal data-reveal-delay="2"><dt>Rennes</dt><dd><span data-site="rue"></span></dd></div>
         </dl>
       </div>
@@ -82,22 +79,36 @@
     </section>
 
     <!-- N° 03 — PRESTATIONS & TARIFS ------------------------------------- -->
-    <section class="h5-prices" id="tarifs" aria-labelledby="prices-title">
-      <div class="container">
-        <div class="h5-head">
-          <div>
-            <p class="kicker" data-reveal><span>N° 03</span>Prestations &amp; tarifs</p>
-            <h2 class="h2" id="prices-title" data-split>Choisissez, <span class="italic">réservez.</span></h2>
+    <section class="carte" id="tarifs" aria-labelledby="prices-title">
+      <div class="carte__grid">
+        <figure class="carte__media" aria-hidden="true">
+          <div class="carte__frame" id="carte-frame">
+            <div class="carte__layer is-in"><img src="assets/img/jade/carre-french-classique.webp" alt="" loading="lazy" decoding="async"></div>
           </div>
-          <p class="h5-head__lead" data-reveal>Tarifs et durées de l'institut. Chaque ligne ouvre la réservation sur la prestation choisie.</p>
-        </div>
-        <ol class="h5-prices__list" id="price-list"></ol>
-        <div class="h5-prices__ctas" data-reveal>
-          <a class="btn btn--ghost" data-magnetic href="prestations.html">Toutes les prestations et tarifs</a>
-          <a class="btn btn--bordeaux" data-magnetic data-site="square" href="reservation.html">Réserver</a>
+          <figcaption class="carte__caption"><span class="carte__caption-n" id="carte-cap-n">I</span><span id="carte-cap-t">Poses complètes</span></figcaption>
+        </figure>
+
+        <div class="carte__sheet">
+          <header class="carte__head">
+            <div class="carte__brand" id="carte-brand"></div>
+            <p class="kicker" data-reveal><span>N° 03</span>La carte des prestations</p>
+            <h2 class="carte__title" id="prices-title" data-split>Choisissez, <span class="italic">réservez.</span></h2>
+            <p class="carte__lead" data-reveal>Tarifs et durées de l'institut. Touchez les prestations de votre choix, puis choisissez votre date.</p>
+          </header>
+
+          <div class="carte__chapters" id="carte-chapters" role="tablist" aria-label="Chapitres de la carte"></div>
+          <div class="carte__page" id="carte-page" role="tabpanel" aria-live="polite"></div>
+
+          <footer class="carte__foot" id="carte-foot">
+            <div class="carte__sel" id="carte-sel" aria-live="polite"><span class="carte__sel-empty">Aucune prestation sélectionnée</span></div>
+            <div class="carte__actions">
+              <a class="link-arrow" href="prestations.html">La carte complète</a>
+              <a class="btn btn--bordeaux carte__go is-disabled" id="carte-go" href="reservation.html" aria-disabled="true">Choisir ma date</a>
+            </div>
+            <p class="carte__insta">Une pose qui vous plaît&nbsp;? Identifiez <a data-site="instagram" href="#" target="_blank" rel="noopener">@institut_joliesmains</a></p>
+          </footer>
         </div>
       </div>
-      <div class="h5-prices__float" id="price-float" aria-hidden="true"></div>
     </section>
 
     <!-- N° 04 — SE FORMER ------------------------------------------------- -->
@@ -177,6 +188,7 @@
 
   <script src="assets/js/data/site.js"></script>
   <script src="assets/js/data/prestations.js"></script>
+  <script src="assets/js/data/reservation.js"></script>
   <script src="assets/js/data/formations.js"></script>
   <script src="assets/js/data/galerie.js"></script>
   <script src="assets/js/logo-data.js"></script>
