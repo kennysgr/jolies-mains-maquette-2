@@ -61,9 +61,10 @@
   var track = doc.getElementById("works-grid");
   var items = JM.galerie || [];
   var DIMS = JM.galerieDims || {};
-  var FEATURED = ["amande-fleurs-chocolat-or", "stiletto-leopard-or", "amande-french-pois", "stiletto-rouge-flocons",
-    "carre-french-hibiscus", "stiletto-fleurs-tropicales", "amande-nude-nacre", "stiletto-french-bleu-fleur",
-    "stiletto-chrome-zebre", "stiletto-rose-vert-bijoux", "amande-french-bordeaux-pois", "stiletto-orchidee-rose"];
+  var FEATURED = ["carre-french-classique", "amande-fleurs-chocolat-or", "amande-lignes-perles", "stiletto-leopard-or",
+    "amande-leopard-noir", "french-emeraude-marbre", "amande-french-pois", "carre-french-fuchsia",
+    "stiletto-rouge-flocons", "amande-french-blanche", "carre-rose-zebre", "stiletto-chrome-zebre",
+    "court-corail-fleurs", "carre-french-citron-relief"];
   var photos = items.filter(function (it) { return it.type === "photo"; }).length;
   if (track) {
     var picks = FEATURED.map(function (f) {
@@ -143,10 +144,10 @@
   var carte = doc.getElementById("carte-page");
   if (carte && JM.reservation) {
     var CHAP = [
-      { id: "poses", img: "realisations/pose-americaine" },
-      { id: "manucures", img: "realisations/beaute-des-mains" },
-      { id: "deposes", img: "realisations/depose-repose" },
-      { id: "supplements", img: "jade/stiletto-fleurs-3d" },
+      { id: "poses", img: "jade/carre-french-classique" },
+      { id: "manucures", img: "jade/court-bordeaux" },
+      { id: "deposes", img: "jade/amande-laiteuse" },
+      { id: "supplements", img: "jade/amande-lignes-perles" },
       { id: "spray-tan", img: "realisations/spray-tan" }
     ];
     var ROM = ["I", "II", "III", "IV", "V", "VI"];
