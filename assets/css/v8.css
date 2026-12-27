@@ -401,3 +401,12 @@ body::after { opacity: 0.028; }
 
 /* Réservation : angles nets, comme le reste de la V8 (les jours du calendrier restent ronds) */
 .bk-demo, .bk-cat, .bk-var, .bk-add, .bk-sum__card, .bk-next__chip, .bk-cal, .bk-slot, .bk-guarantee, .bk-svc__img, .bk-recap__img { border-radius: 0 !important; }
+
+/* Prix et montants : chiffres nets et lisibles (les chiffres d'Italiana se lisent mal en petit) */
+.bcard__price, .bk-recap__total, .bk-sum__totals, .bk-var__price, .buy-card__price, .carte__price, .carte__cat-from, .carte__sel-p,
+.h5-panel__price, .learn-card__price, .p-card__price, .path8__price, .price-row__price, .product__price, .recap__row--total, .variant__price,
+.formation-aside__price, .bk-day, .bk-slot, .bk-steps__n, .carte8 .carte__price {
+  font-family: var(--f-body) !important; font-style: normal; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.02em;
+}
+.carte8 .carte__price, .variant__price, .bk-var__price { font-size: 0.95rem; }
+.path8__price { font-size: 1.35rem; font-weight: 400; }
