@@ -25,25 +25,7 @@
     if (img && img.decode) img.decode().then(start, start); else start();
     setTimeout(start, 900); /* sécurité : l'ouverture se joue même si l'image tarde */
 
-    /* Lumière : sur ordinateur, un halo satiné suit la souris sur les ongles
-       (les plans ne bougent pas, seule la lumière se déplace) */
-    var hands = hero.querySelector(".h5-hero__hands");
-    if (!reduce && fine && hands) {
-      var gx = 50, gy = 50, cx = 50, cy = 50, graf = null, hw = 1, hh = 1;
-      var glowLoop = function () {
-        cx += (gx - cx) * 0.12; cy += (gy - cy) * 0.12;
-        hands.style.setProperty("--gxpx", (cx * hw / 100).toFixed(1) + "px");
-        hands.style.setProperty("--gypx", (cy * hh / 100).toFixed(1) + "px");
-        graf = (Math.abs(gx - cx) + Math.abs(gy - cy) > 0.05) ? requestAnimationFrame(glowLoop) : null;
-      };
-      hero.addEventListener("pointermove", function (e) {
-        var r = hands.getBoundingClientRect(); hw = r.width; hh = r.height;
-        gx = (e.clientX - r.left) / r.width * 100; gy = (e.clientY - r.top) / r.height * 100;
-        hands.classList.add("is-lit");
-        if (!graf) graf = requestAnimationFrame(glowLoop);
-      });
-      hero.addEventListener("pointerleave", function () { hands.classList.remove("is-lit"); });
-    }
+    /* (V7) le halo lumineux qui suit la souris est désormais global : main.js */
   }
 
   /* ---------- Manifeste : les mots s'allument au fil du défilement ---------- */
@@ -154,87 +136,148 @@
     layout();
   }
 
-  /* ---------- Prestations et tarifs ---------- */
-  function priceNum(p) { var m = String(p).match(/\d+/); return m ? +m[0] : 9999; }
-  var plist = doc.getElementById("price-list");
-  if (plist && JM.prestations) {
-    var rows = [];
-    JM.prestations.forEach(function (cat) {
-      (cat.services || []).forEach(function (s) {
-        if (!s.squareId || !s.variantes) return;
-        var v = s.variantes.slice().sort(function (a, b) { return priceNum(a.prix) - priceNum(b.prix); })[0];
-        rows.push({ cat: cat.titre, s: s, v: v, multi: s.variantes.length > 1 });
-      });
-    });
-    plist.innerHTML = rows.slice(0, 6).map(function (r, i) {
-      return '<li class="h5-price" data-reveal style="--i:' + i + '">' +
-        '<a class="h5-price__link" href="' + JM.bookingUrl(r.s.squareId) + '" data-img="assets/img/realisations/' + (r.s.image || "nail-art") + '-sm.webp" aria-label="Réserver : ' + JM.esc(r.s.nom) + ', ' + (r.multi ? "dès " : "") + JM.esc(r.v.prix) + '">' +
-          '<span class="h5-price__num">' + String(i + 1).padStart(2, "0") + '</span>' +
-          '<span class="h5-price__main"><span class="h5-price__cat">' + JM.esc(r.cat) + '</span><span class="h5-price__name">' + JM.title(r.s.nom) + '</span></span>' +
-          '<span class="h5-price__dur">' + JM.esc(r.v.duree) + '</span>' +
-          '<span class="h5-price__val">' + (r.multi ? '<small>dès</small> ' : "") + JM.esc(r.v.prix) + '</span>' +
-          '<span class="h5-price__go"><span>Réserver</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>' +
-        '</a></li>';
+  /* ---------- La carte des prestations (V7) ----------
+     Une carte de soins façon menu de grande maison : une photographie qui
+     change à chaque chapitre, les prestations, durées et tarifs réels, et une
+     sélection qui ouvre directement le calendrier du parcours de réservation. */
+  var carte = doc.getElementById("carte-page");
+  if (carte && JM.reservation) {
+    var CHAP = [
+      { id: "poses", img: "realisations/pose-americaine" },
+      { id: "manucures", img: "realisations/beaute-des-mains" },
+      { id: "deposes", img: "realisations/depose-repose" },
+      { id: "supplements", img: "jade/stiletto-fleurs-3d" },
+      { id: "spray-tan", img: "realisations/spray-tan" }
+    ];
+    var ROM = ["I", "II", "III", "IV", "V", "VI"];
+    var cats = {}; JM.reservation.catalogue.forEach(function (c) { cats[c.id] = c; });
+    CHAP = CHAP.filter(function (c) { return cats[c.id]; });
+    var BYVAR = {};
+    JM.reservation.catalogue.forEach(function (c) { c.services.forEach(function (sv) { sv.variantes.forEach(function (v) { BYVAR[v.id] = { v: v, s: sv }; }); }); });
+
+    var euros = function (c) { if (c == null) return "Prix variable"; if (c === 0) return "Offert"; return (c / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + "\u00a0€"; };
+    var duree = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + "\u00a0h" + (r ? "\u00a0" + (r < 10 ? "0" : "") + r : "") : r + "\u00a0min"; };
+    var intro = function (t) {
+      if (!t) return "";
+      t = t.replace(/\s+/g, " ").trim();
+      var mm = t.match(/^.*?\.(?=\s|$)/), first = mm ? mm[0] : t;
+      if (first.length <= 150) return first;
+      var cut = first.slice(0, 140); return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+    };
+    var label = function (v, sv) {
+      var n = v.nom;
+      var base = sv.nom.replace(/\s*\(.*\)$/, "");
+      if (n.toLowerCase().indexOf(base.toLowerCase()) === 0) n = n.slice(base.length).replace(/^[\s,:\-–]+/, "");
+      if (!n) return "La prestation";
+      return n.charAt(0).toUpperCase() + n.slice(1);
+    };
+
+    /* sélection partagée avec le parcours de réservation */
+    var readSel = function () { try { var o = JSON.parse(sessionStorage.getItem("jm-bk") || "null"); return o && o.sel ? o.sel.filter(function (id) { return BYVAR[id]; }) : []; } catch (e) { return []; } };
+    var writeSel = function (sel) {
+      try { var o = JSON.parse(sessionStorage.getItem("jm-bk") || "null") || {}; o.sel = sel; o.slot = null; sessionStorage.setItem("jm-bk", JSON.stringify(o)); } catch (e) {}
+    };
+    var sel = readSel();
+
+    var brand = doc.getElementById("carte-brand");
+    if (brand) brand.innerHTML = JM.logoSVG("wide", "carte__logo");
+    var chapters = doc.getElementById("carte-chapters");
+    chapters.innerHTML = CHAP.map(function (c, i) {
+      return '<button type="button" role="tab" class="carte__chap" id="carte-tab-' + c.id + '" data-chap="' + i + '" aria-selected="' + (i === 0) + '" aria-controls="carte-page">' +
+        '<span class="carte__chap-n">' + ROM[i] + '</span><span class="carte__chap-t">' + JM.esc(cats[c.id].titre) + '</span></button>';
     }).join("");
-    /* Aperçu « amande » (ordinateur) : la photo prend la forme d'un ongle,
-       chaque nouvelle prestation se pose de bas en haut comme un vernis,
-       un filet suit avec un léger retard. Le bouton « Réserver » de la
-       ligne reste toujours dégagé. */
-    var fl = doc.getElementById("price-float");
-    if (fl && fine && !reduce) {
-      var ALM = "M115 0C190 40 230 130 230 205C230 270 180 320 115 320C50 320 0 270 0 205C0 130 40 40 115 0Z";
-      fl.innerHTML = '<div class="pf__shape"></div>';
-      var shape = fl.firstChild;
-      var ring = doc.createElement("div");
-      ring.className = "pf__ring"; ring.setAttribute("aria-hidden", "true");
-      ring.innerHTML = '<svg viewBox="-14 -14 258 348"><path d="' + ALM + '"/></svg>';
-      fl.parentNode.appendChild(ring);
-      var W = 230, H = 320;
-      var tx = 0, ty = 0, px = 0, py = 0, rx = 0, ry = 0, vx = 0, tilt = 0, fr = null, curSrc = "", primed = false, active = false;
-      var place = function (e, a) {
-        var row = a.getBoundingClientRect(), stop = a.querySelector(".h5-price__val") || a.querySelector(".h5-price__go");
-        var maxX = (stop ? stop.getBoundingClientRect().left : row.right) - W / 2 - 24;
-        tx = Math.max(row.left + W / 2 + 10, Math.min(e.clientX + W * 0.42, maxX));
-        ty = e.clientY - H * 0.18;
+
+    var current = -1;
+    var render = function (i) {
+      var c = cats[CHAP[i].id];
+      var prices = []; c.services.forEach(function (sv) { sv.variantes.forEach(function (v) { if (v.prix) prices.push(v.prix); }); });
+      var from = prices.length ? Math.min.apply(null, prices) : null;
+      return '<div class="carte__cat"><span class="carte__cat-n">' + ROM[i] + '</span><h3 class="carte__cat-t">' + JM.esc(c.titre) + '</h3>' +
+        (from ? '<span class="carte__cat-from">dès ' + euros(from) + '</span>' : "") + '</div>' +
+        c.services.map(function (sv, k) {
+          var single = sv.variantes.length === 1;
+          return '<article class="carte__item" style="--k:' + k + '">' +
+            '<h4 class="carte__name">' + JM.esc(sv.nom) + '</h4>' +
+            (intro(sv.description) ? '<p class="carte__desc">' + JM.esc(intro(sv.description)) + '</p>' : "") +
+            '<ul class="carte__opts">' + sv.variantes.map(function (v) {
+              var on = sel.indexOf(v.id) > -1;
+              return '<li><button type="button" class="carte__opt' + (on ? " is-on" : "") + '" data-var="' + v.id + '" aria-pressed="' + on + '">' +
+                '<span class="carte__mark" aria-hidden="true"></span>' +
+                '<span class="carte__vname">' + JM.esc(single ? (label(v, sv) === "La prestation" ? "La prestation" : label(v, sv)) : label(v, sv)) + '</span>' +
+                '<span class="carte__dots" aria-hidden="true"></span>' +
+                '<span class="carte__dur">' + duree(v.duree) + '</span>' +
+                '<span class="carte__price">' + euros(v.prix) + '</span>' +
+                '<span class="sr-only">' + (on ? ", sélectionnée" : "") + '</span></button></li>';
+            }).join("") + '</ul></article>';
+        }).join("");
+    };
+
+    var frame = doc.getElementById("carte-frame");
+    var setPhoto = function (i) {
+      var src = "assets/img/" + CHAP[i].img + ".webp";
+      var cur = frame.querySelector(".carte__layer.is-in:last-child img");
+      if (cur && cur.getAttribute("src") === src) return;
+      var layer = doc.createElement("div");
+      layer.className = "carte__layer";
+      layer.innerHTML = '<img src="' + src + '" alt="" decoding="async">';
+      frame.appendChild(layer);
+      var go = function () { requestAnimationFrame(function () { layer.classList.add("is-in"); }); };
+      var im = layer.querySelector("img");
+      if (im.decode) im.decode().then(go, go); else go();
+      setTimeout(function () { var ls = frame.querySelectorAll(".carte__layer"); for (var k = 0; k < ls.length - 1; k++) ls[k].remove(); }, 1600);
+      doc.getElementById("carte-cap-n").textContent = ROM[i];
+      doc.getElementById("carte-cap-t").textContent = cats[CHAP[i].id].titre;
+    };
+
+    var show = function (i, animate) {
+      if (i === current) return;
+      current = i;
+      chapters.querySelectorAll(".carte__chap").forEach(function (b, k) { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
+      carte.setAttribute("aria-labelledby", "carte-tab-" + CHAP[i].id);
+      var swap = function () {
+        carte.innerHTML = render(i);
+        carte.classList.remove("is-out"); void carte.offsetWidth; carte.classList.add("is-in");
       };
-      var floop = function () {
-        var dx = tx - px; vx = dx;
-        px += dx * 0.15; py += (ty - py) * 0.15;
-        rx += (tx - rx) * 0.085; ry += (ty - ry) * 0.085;
-        tilt += (Math.max(-9, Math.min(9, dx * 0.09)) - tilt) * 0.2;
-        fl.style.transform = "translate3d(" + (px - W / 2).toFixed(1) + "px," + (py - H / 2).toFixed(1) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
-        ring.style.transform = "translate3d(" + (rx - W / 2).toFixed(1) + "px," + (ry - H / 2).toFixed(1) + "px,0) rotate(" + (tilt * 1.6).toFixed(2) + "deg)";
-        var moving = Math.abs(tx - px) + Math.abs(ty - py) + Math.abs(tx - rx) + Math.abs(ty - ry) + Math.abs(tilt) > 0.3;
-        fr = moving ? requestAnimationFrame(floop) : null;
-      };
-      var setImage = function (src) {
-        if (src === curSrc) return;
-        curSrc = src;
-        var layer = doc.createElement("div");
-        layer.className = "pf__layer";
-        layer.innerHTML = '<img alt="" src="' + src + '" decoding="async">';
-        shape.appendChild(layer);
-        shape.querySelectorAll(".pf__layer.is-in").forEach(function (old) { old.classList.add("is-out"); });
-        requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add("is-in"); }); });
-        var all = shape.querySelectorAll(".pf__layer");
-        if (all.length > 3) all[0].remove();
-        setTimeout(function () { if (layer.classList.contains("is-in")) shape.querySelectorAll(".pf__layer.is-out").forEach(function (o) { if (o !== layer && o.compareDocumentPosition(layer) & 4) o.remove(); }); }, 1100);
-      };
-      plist.addEventListener("mousemove", function (e) {
-        var a = e.target.closest(".h5-price__link"); if (!a) return;
-        place(e, a);
-        if (!active) { px = rx = tx; py = ry = ty; active = true; }
-        if (!fr) fr = requestAnimationFrame(floop);
-      });
-      plist.addEventListener("mouseover", function (e) {
-        var a = e.target.closest(".h5-price__link");
-        if (!a) return;
-        if (!primed) { primed = true; plist.querySelectorAll("[data-img]").forEach(function (l) { var im = new Image(); im.src = l.getAttribute("data-img"); }); }
-        setImage(a.getAttribute("data-img"));
-        fl.classList.add("is-on"); ring.classList.add("is-on");
-      });
-      plist.addEventListener("mouseleave", function () { fl.classList.remove("is-on"); ring.classList.remove("is-on"); active = false; });
-    }
+      if (animate && !reduce) { carte.classList.remove("is-in"); carte.classList.add("is-out"); setTimeout(swap, 280); } else swap();
+      if (animate) setPhoto(i);
+    };
+
+    var updateSel = function () {
+      var box = doc.getElementById("carte-sel"), go = doc.getElementById("carte-go"), foot = doc.getElementById("carte-foot");
+      if (!sel.length) {
+        box.innerHTML = '<span class="carte__sel-empty">Aucune prestation sélectionnée</span>';
+        go.classList.add("is-disabled"); go.setAttribute("aria-disabled", "true"); go.setAttribute("href", "reservation.html");
+        foot.classList.remove("has-sel"); return;
+      }
+      var t = 0, m = 0, variable = false;
+      sel.forEach(function (id) { var x = BYVAR[id].v; m += x.duree; if (x.prix == null) variable = true; else t += x.prix; });
+      box.innerHTML = '<span class="carte__sel-n">' + sel.length + '</span><span class="carte__sel-t">prestation' + (sel.length > 1 ? "s" : "") + ' · ' + duree(m) + '</span>' +
+        '<b class="carte__sel-p">' + (t ? euros(t) : "") + (variable ? (t ? " + " : "") + "prix variable" : "") + '</b>';
+      go.classList.remove("is-disabled"); go.removeAttribute("aria-disabled"); go.setAttribute("href", "reservation.html#date");
+      foot.classList.add("has-sel");
+    };
+
+    chapters.addEventListener("click", function (e) { var b = e.target.closest(".carte__chap"); if (b) show(+b.getAttribute("data-chap"), true); });
+    chapters.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = (current + (e.key === "ArrowRight" ? 1 : CHAP.length - 1)) % CHAP.length;
+      show(n, true); chapters.querySelectorAll(".carte__chap")[n].focus(); e.preventDefault();
+    });
+    carte.addEventListener("click", function (e) {
+      var b = e.target.closest(".carte__opt"); if (!b) return;
+      var id = b.getAttribute("data-var"), k = sel.indexOf(id);
+      if (k > -1) sel.splice(k, 1); else sel.push(id);
+      var on = k === -1;
+      b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on);
+      b.querySelector(".sr-only").textContent = on ? ", sélectionnée" : "";
+      writeSel(sel); updateSel();
+    });
+    doc.getElementById("carte-go").addEventListener("click", function (e) {
+      if (!sel.length) { e.preventDefault(); var f = carte.querySelector(".carte__opt"); if (f) f.focus(); }
+    });
+    /* au retour sur la page (bouton précédent), la sélection reste juste */
+    win.addEventListener("pageshow", function () { sel = readSel(); var keep = current; current = -1; show(keep < 0 ? 0 : keep, false); updateSel(); });
+    show(0, false); updateSel();
   }
 
   /* ---------- Formations de groupe ---------- */

@@ -891,3 +891,206 @@ body { font-variation-settings: "opsz" 16; }
   .pf__ring { display: none; }
 }
 @media (hover: none) { .pf__ring { display: none; } }
+
+/* ==========================================================================
+   V7 — IDENTITÉ TYPOGRAPHIQUE, HALO, OUVERTURE APAISÉE
+   ========================================================================== */
+/* Une seule famille de titres sur tout le site : Imbue, didone étroite de
+   mode, aux lettres hautes comme celles du logo. Elle n'a pas d'italique :
+   les mots d'accent passent en déliés très fins (graisse 200) au lieu de
+   pencher. Texte courant et étiquettes : Jost, partout. */
+@font-face { font-family: "JM Imbue"; src: url("../fonts/imbue-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JM Imbue"; src: url("../fonts/imbue-var.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+  --f-display: "JM Imbue", "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --f-accent: "JM Imbue", "Bodoni Moda", "Didot", serif;
+}
+h1, h2, h3, h4, .h1, .h2, .h3 { font-family: var(--f-display); }
+.italic, em { font-style: normal; font-weight: 200; }
+body .italic { font-synthesis: none; }
+p em, li em { font-weight: inherit; font-style: normal; }
+
+/* Halo lumineux qui suit la souris (toutes les pages) */
+.jm-glow {
+  position: fixed; left: 0; top: 0; z-index: 9990; width: 0; height: 0; pointer-events: none;
+  opacity: 0; transition: opacity 0.9s var(--ease); will-change: transform;
+}
+.jm-glow.is-on { opacity: 1; }
+.jm-glow span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.jm-glow__soft {
+  width: 620px; height: 620px;
+  background: radial-gradient(circle, rgba(255, 246, 232, 0.55) 0%, rgba(255, 246, 232, 0.22) 32%, rgba(255, 246, 232, 0) 66%);
+  mix-blend-mode: soft-light;
+}
+.jm-glow__core {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255, 249, 240, 0.32) 0%, rgba(255, 249, 240, 0) 70%);
+  mix-blend-mode: screen;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .jm-glow { display: none; } }
+
+/* Ouverture : le logo est là d'emblée (plus de lettres qui s'élèvent ni de
+   barre) ; les mains apparaissent en fondu doux ; plus aucun reflet. */
+.h5-hero__rule, .h5-hero__sheen, .h5-hero__glow { display: none !important; }
+.js .h5-hero .lg-l, .js .h5-hero.is-in .lg-l { opacity: 1; transform: none; clip-path: none; animation: none; transition: none; }
+.js .h5-hero__hands img { clip-path: none; animation: none; opacity: 0; transform: scale(1.015); filter: none; transition: opacity 1.4s var(--ease), transform 2.2s var(--ease); }
+.js .h5-hero.is-in .h5-hero__hands img { animation: none; opacity: 1; transform: none; }
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(1) { transition-delay: 0.6s; }
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(2) { transition-delay: 0.7s; }
+.js .h5-hero.is-in .h5-hero__intro > :nth-child(3) { transition-delay: 0.8s; }
+.js .h5-hero.is-in .h5-hero__scroll { transition-delay: 1s; }
+@media (prefers-reduced-motion: reduce) { .js .h5-hero__hands img { opacity: 1; transform: none; transition: none; } }
+/* Imbue est étroite : les petites tailles de titre gagnent un peu d'ampleur */
+.nav-bar__link { font-size: 1.28rem; letter-spacing: 0.01em; }
+.nav-bar__link > span::after { font-style: normal; font-weight: 200; }
+.header-cta { font-size: 1.18rem; letter-spacing: 0.01em; }
+.h5-hero__tag { font-style: normal; font-size: clamp(1.6rem, 2.3vw, 2.3rem); font-weight: 300; }
+.h5-price__num, .bk-steps__n, .numeral { font-style: normal; }
+@media (max-width: 899px) { .header-cta { font-size: 1.05rem; } .h5-hero__tag { font-size: 1.7rem; } }
+
+/* ==========================================================================
+   V7 — LA CARTE DES PRESTATIONS
+   Une carte de soins de grande maison : une photographie en pleine hauteur,
+   une feuille crème encadrée d'un double filet, des chapitres en chiffres
+   romains, les prestations alignées comme un menu.
+   ========================================================================== */
+.carte { position: relative; background: var(--lin); padding-block: clamp(4rem, 9vw, 8rem); }
+.carte__grid {
+  width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); align-items: start;
+}
+/* Photographie */
+.carte__media { position: sticky; top: calc(var(--header-h) + 2rem); margin: 0; }
+.carte__frame { position: relative; overflow: hidden; height: min(calc(100svh - var(--header-h) - 6rem), 920px); min-height: 460px; background: var(--sable); }
+.carte__layer { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1); }
+.carte__layer.is-in { clip-path: inset(0 0 0 0); }
+.carte__layer img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.2s cubic-bezier(0.19, 1, 0.22, 1); filter: saturate(0.88) contrast(1.02); }
+.carte__layer.is-in img { transform: scale(1); }
+.carte__frame::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(248, 243, 238, 0.55); pointer-events: none; z-index: 2; }
+.carte__caption {
+  display: flex; align-items: baseline; gap: 0.9rem; margin-top: 1rem;
+  font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--taupe);
+}
+.carte__caption-n { font-family: var(--f-display); font-size: 1.6rem; letter-spacing: 0; color: var(--espresso); font-weight: 300; }
+
+/* Feuille de carte */
+.carte__sheet {
+  position: relative; background: var(--creme); padding: clamp(2rem, 4.5vw, 4.4rem) clamp(1.5rem, 4.5vw, 4.8rem) clamp(2rem, 4vw, 3.6rem);
+  box-shadow: 0 50px 90px -60px rgba(43, 24, 16, 0.45);
+}
+.carte__sheet::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(58, 34, 25, 0.22); pointer-events: none; }
+.carte__sheet::after { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(58, 34, 25, 0.1); pointer-events: none; }
+.carte__head { text-align: center; position: relative; }
+.carte__brand { width: min(260px, 60%); margin: 0 auto 1.6rem; color: var(--espresso); }
+.carte__brand svg { width: 100%; height: auto; display: block; }
+.carte__head .kicker { justify-content: center; }
+.carte__title { font-family: var(--f-display); font-weight: 400; font-size: clamp(3rem, 6.4vw, 6.2rem); line-height: 0.92; letter-spacing: -0.01em; margin: 0.8rem 0 1rem; color: var(--espresso); }
+.carte__lead { max-width: 30rem; margin: 0 auto; color: var(--taupe); font-size: 0.95rem; }
+
+/* Chapitres */
+.carte__chapters {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.2rem clamp(0.8rem, 2vw, 1.8rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 clamp(1.6rem, 3vw, 2.4rem); padding: 1rem 0;
+  border-top: 1px solid rgba(58, 34, 25, 0.2); border-bottom: 1px solid rgba(58, 34, 25, 0.2);
+}
+.carte__chap {
+  position: relative; display: inline-flex; align-items: baseline; gap: 0.45rem; min-height: 44px; padding: 0.4rem 0.2rem;
+  background: none; border: 0; cursor: pointer; color: var(--taupe); font: inherit;
+  transition: color 0.4s var(--ease);
+}
+.carte__chap-n { font-family: var(--f-display); font-size: 1rem; font-weight: 300; }
+.carte__chap-t { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.carte__chap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--espresso); transform: scaleX(0); transition: transform 0.6s var(--ease); }
+.carte__chap:hover { color: var(--espresso); }
+.carte__chap[aria-selected="true"] { color: var(--espresso); }
+.carte__chap[aria-selected="true"]::after { transform: scaleX(1); }
+.carte__chap:focus-visible { outline: 1px solid var(--espresso); outline-offset: 2px; }
+
+/* Page du chapitre */
+.carte__page { min-height: 22rem; transition: opacity 0.28s var(--ease), transform 0.28s var(--ease); }
+.carte__page.is-out { opacity: 0; transform: translateY(8px); }
+.carte__page.is-in .carte__item, .carte__page.is-in .carte__cat { animation: carteIn 0.9s var(--ease) both; animation-delay: calc(var(--k, 0) * 60ms + 40ms); }
+@keyframes carteIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.carte__cat { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
+.carte__cat-n { font-family: var(--f-display); font-weight: 200; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1; color: var(--greige); }
+.carte__cat-t { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; margin: 0; color: var(--espresso); }
+.carte__cat-from { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe); white-space: nowrap; }
+.carte__item { padding: 1.25rem 0 1.1rem; border-top: 1px solid rgba(58, 34, 25, 0.12); }
+.carte__name { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.35rem; color: var(--espresso); }
+.carte__desc { margin: 0 0 0.6rem; max-width: 36rem; font-size: 0.84rem; line-height: 1.55; color: var(--taupe); }
+.carte__opts { list-style: none; margin: 0; padding: 0; }
+.carte__opt {
+  display: grid; grid-template-columns: 22px auto minmax(1.5rem, 1fr) auto 5.2rem; align-items: baseline; gap: 0.8rem;
+  width: 100%; min-height: 44px; padding: 0.55rem 0.5rem 0.45rem; margin: 0 -0.5rem; box-sizing: content-box;
+  background: none; border: 0; border-radius: 10px; font: inherit; text-align: left; color: var(--espresso); cursor: pointer;
+  transition: background-color 0.4s var(--ease);
+}
+.carte__opt:hover { background: rgba(232, 219, 205, 0.55); }
+.carte__opt:focus-visible { outline: 1px solid var(--espresso); outline-offset: 0; }
+.carte__mark { position: relative; align-self: center; width: 16px; height: 16px; border: 1px solid rgba(58, 34, 25, 0.45); border-radius: 50%; transition: border-color 0.4s; }
+.carte__mark::before, .carte__mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 1px; background: var(--espresso); transform: translate(-50%, -50%); transition: transform 0.5s var(--ease), opacity 0.3s; }
+.carte__mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+.carte__opt.is-on .carte__mark { background: var(--espresso); border-color: var(--espresso); }
+.carte__opt.is-on .carte__mark::before { background: var(--creme); width: 4px; transform: translate(-90%, 10%) rotate(45deg); }
+.carte__opt.is-on .carte__mark::after { background: var(--creme); width: 8px; transform: translate(-30%, -40%) rotate(-50deg); }
+.carte__vname { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.carte__dots { align-self: center; height: 1px; transform: translateY(5px); background-image: radial-gradient(circle, rgba(58, 34, 25, 0.38) 0.7px, transparent 1px); background-size: 6px 1px; background-repeat: repeat-x; }
+.carte__dur { font-size: 0.78rem; color: var(--taupe); white-space: nowrap; }
+.carte__price { font-family: var(--f-display); font-size: 1.35rem; text-align: right; white-space: nowrap; }
+.carte__opt.is-on .carte__vname { font-weight: 500; }
+
+/* Pied de carte : la sélection et l'accès au calendrier */
+.carte__foot { margin-top: clamp(1.6rem, 3vw, 2.4rem); padding-top: 1.4rem; border-top: 1px solid var(--espresso); }
+.carte__sel { display: flex; align-items: baseline; gap: 0.7rem; min-height: 2.2rem; font-size: 0.9rem; color: var(--cacao); }
+.carte__sel-empty { color: var(--taupe); font-style: italic; }
+.carte__sel-n { font-family: var(--f-display); font-size: 2.1rem; line-height: 1; color: var(--espresso); }
+.carte__sel-p { margin-left: auto; font-weight: 400; font-family: var(--f-display); font-size: 1.7rem; color: var(--espresso); }
+.carte__actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.carte__go.is-disabled { opacity: 0.38; cursor: not-allowed; }
+.carte__foot.has-sel .carte__go { animation: carteGo 0.7s var(--ease); }
+@keyframes carteGo { 40% { transform: scale(1.04); } }
+.carte__insta { margin: 1.6rem 0 0; text-align: center; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--taupe); }
+.carte__insta a { color: var(--espresso); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .carte__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem; }
+  .carte__opt { grid-template-columns: 20px auto minmax(1rem, 1fr) auto 4.6rem; gap: 0.6rem; }
+}
+@media (max-width: 899px) {
+  .carte { padding-block: 0 4rem; }
+  .carte__grid { grid-template-columns: 1fr; padding-inline: 0; gap: 0; }
+  .carte__media { position: relative; top: 0; }
+  .carte__frame { height: auto; min-height: 0; aspect-ratio: 4 / 4.4; max-height: 70svh; }
+  .carte__caption { position: absolute; left: var(--gutter); bottom: 1.4rem; margin: 0; z-index: 3; color: var(--creme); }
+  .carte__caption-n { color: var(--creme); }
+  .carte__sheet { margin: -3rem var(--gutter) 0; padding: 2.4rem 1.4rem 2rem; z-index: 2; }
+  .carte__sheet::before { inset: 8px; } .carte__sheet::after { inset: 11px; }
+  .carte__chapters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1.4rem; padding-inline: 1.4rem; scroll-snap-type: x proximity; }
+  .carte__chapters::-webkit-scrollbar { display: none; }
+  .carte__chap { flex: none; scroll-snap-align: start; }
+  .carte__opt { grid-template-columns: 20px 1fr auto; grid-template-areas: "mark name price" "mark dur price"; row-gap: 0.1rem; }
+  .carte__mark { grid-area: mark; align-self: start; margin-top: 0.15rem; }
+  .carte__vname { grid-area: name; line-height: 1.4; }
+  .carte__dur { grid-area: dur; }
+  .carte__price { grid-area: price; align-self: center; }
+  .carte__dots { display: none; }
+  .carte__foot.has-sel { position: sticky; bottom: calc(0.6rem + env(safe-area-inset-bottom)); z-index: 5; margin-inline: -0.6rem; padding: 0.9rem 1rem; border: 0; border-radius: 20px; background: var(--espresso); color: var(--creme); box-shadow: 0 20px 40px -20px rgba(43, 24, 16, 0.6); }
+  .carte__foot.has-sel .carte__sel, .carte__foot.has-sel .carte__sel-n, .carte__foot.has-sel .carte__sel-p { color: var(--creme); }
+  .carte__foot.has-sel .link-arrow, .carte__foot.has-sel .carte__insta { display: none; }
+  .carte__foot.has-sel .carte__actions { margin-top: 0.5rem; }
+  .carte__foot.has-sel .carte__go { flex: 1; --btn-bg: var(--creme); --btn-fg: var(--espresso); --btn-border: var(--creme); color: var(--espresso); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carte__layer, .carte__layer img, .carte__page { transition: none; }
+  .carte__page.is-in .carte__item, .carte__page.is-in .carte__cat { animation: none; }
+}
+.carte__sheet, .carte__media { min-width: 0; }
+.carte__chapters { gap: 0.2rem clamp(0.7rem, 1.4vw, 1.3rem); }
+.carte__chap-t { letter-spacing: 0.16em; }
+@media (max-width: 899px) { .carte__grid { grid-template-columns: minmax(0, 1fr); } }
+.carte__chap-t { font-size: 0.62rem; letter-spacing: 0.12em; }
+.carte__chapters { gap: 0.1rem 0.95rem; }
+@media (max-width: 899px) {
+  .carte__head .kicker { display: none; }
+  .carte__caption { top: calc(var(--header-h) + 0.4rem); bottom: auto; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+}

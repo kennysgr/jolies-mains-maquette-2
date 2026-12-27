@@ -36,7 +36,7 @@
   JM.monogram = function (cls) {
     return '<svg class="' + (cls || "") + '" viewBox="0 0 40 56" fill="none" aria-hidden="true">' +
       '<path d="M20 1.5C32.5 10 38.6 25.5 37 39.5 35.8 49.6 28.8 54.5 20 54.5S4.2 49.6 3 39.5C1.4 25.5 7.5 10 20 1.5Z" stroke="currentColor" stroke-width="1"/>' +
-      '<text x="20" y="38" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-style="italic" font-size="15" fill="currentColor">JM</text></svg>';
+      '<text x="20" y="38" text-anchor="middle" font-family="JM Imbue, Didot, serif" font-weight="300" font-size="17" fill="currentColor">JM</text></svg>';
   };
 
   /* Échappement HTML pour les contenus injectés */
@@ -650,6 +650,30 @@
     doc.addEventListener("mouseup", function () { c.classList.remove("is-down"); target /= 0.82; vs += 0.25; kick(); });
   }
 
+  /* Halo lumineux (V7) : une lumière satinée accompagne la souris sur tout
+     le site, dans chaque section et sur chaque page. Ordinateur uniquement. */
+  function initGlow() {
+    if (!FINE || REDUCED) return;
+    var g = doc.createElement("div");
+    g.className = "jm-glow"; g.setAttribute("aria-hidden", "true");
+    g.innerHTML = '<span class="jm-glow__soft"></span><span class="jm-glow__core"></span>';
+    doc.body.appendChild(g);
+    var x = -999, y = -999, cx = -999, cy = -999, raf = null, first = true;
+    function loop() {
+      cx += (x - cx) * 0.11; cy += (y - cy) * 0.11;
+      g.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+    doc.addEventListener("mousemove", function (e) {
+      x = e.clientX; y = e.clientY;
+      if (first) { cx = x; cy = y; first = false; }
+      g.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    doc.documentElement.addEventListener("mouseleave", function () { g.classList.remove("is-on"); });
+    window.addEventListener("blur", function () { g.classList.remove("is-on"); });
+  }
+
   /* Boutons aimantés (souris uniquement) */
   function initMagnetic() {
     if (!FINE || REDUCED) return;
@@ -704,6 +728,7 @@
   JM.split();
   initPageTransitions();
   initCursor();
+  initGlow();
   initMagnetic();
   initParallax();
 
