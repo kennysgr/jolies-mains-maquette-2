@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prendre rendez-vous — Jolies Mains · Rennes</title>
+  <meta name="description" content="Réservez votre prestation à l'institut Jolies Mains, à Rennes : prestations, tarifs, durées, date et heure.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F1E8DF">
+  <link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/v2.css">
+  <link rel="stylesheet" href="assets/css/v5.css">
+  <link rel="stylesheet" href="assets/css/v8.css">
+  <link rel="stylesheet" href="assets/css/reservation.css">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("jm-pt")){document.documentElement.classList.add("pt-in");sessionStorage.removeItem("jm-pt");}}catch(e){}</script>
+</head>
+<body class="v8" data-page="reservation" data-header="light">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="bk">
+    <header class="bk-head container">
+      <p class="kicker"><span>Réservation</span>Institut Jolies Mains · Rennes</p>
+      <h1 class="bk-head__title" data-split>Prendre <span class="italic">rendez-vous</span></h1>
+      <ol class="bk-steps" id="bk-steps" aria-label="Étapes de la réservation">
+        <li data-step="prestations"><button type="button" data-goto="prestations"><span class="bk-steps__n">01</span><span class="bk-steps__l">Prestations</span></button></li>
+        <li data-step="date"><button type="button" data-goto="date"><span class="bk-steps__n">02</span><span class="bk-steps__l">Date &amp; heure</span></button></li>
+        <li data-step="coordonnees"><button type="button" data-goto="coordonnees"><span class="bk-steps__n">03</span><span class="bk-steps__l">Coordonnées</span></button></li>
+        <li data-step="recapitulatif"><button type="button" data-goto="recapitulatif"><span class="bk-steps__n">04</span><span class="bk-steps__l">Récapitulatif</span></button></li>
+      </ol>
+      <div class="bk-demo" id="bk-demo" role="note">
+        <span class="badge badge--demo">Démonstration</span>
+        <p>Prestations, tarifs et durées sont ceux de l'institut. Les <strong>créneaux affichés sont fictifs</strong> et <strong>aucun rendez-vous n'est enregistré</strong> tant que la connexion au planning n'est pas activée. Pour réserver dès aujourd'hui&nbsp;: <a href="#" data-site="square-real" target="_blank" rel="noopener">réservation actuelle de l'institut</a>.</p>
+      </div>
+    </header>
+
+    <div class="bk-layout container">
+      <div class="bk-stage" id="bk-stage" aria-live="polite">
+
+        <!-- 1. PRESTATIONS -->
+        <section class="bk-panel" data-panel="prestations" aria-labelledby="bk-t1">
+          <h2 class="bk-panel__title" id="bk-t1">Choisissez <span class="italic">vos prestations</span></h2>
+          <p class="bk-panel__lead">Touchez une prestation pour voir ses options, puis «&nbsp;Ajouter&nbsp;». Vous pouvez en réserver plusieurs à la suite.</p>
+          <div class="bk-cats" id="bk-cats" role="tablist" aria-label="Catégories de prestations"></div>
+          <div class="bk-services" id="bk-services"></div>
+        </section>
+
+        <!-- 2. DATE & HEURE -->
+        <section class="bk-panel" data-panel="date" aria-labelledby="bk-t2" hidden>
+          <h2 class="bk-panel__title" id="bk-t2">Votre <span class="italic">date</span> &amp; votre heure</h2>
+          <div class="bk-next" id="bk-next-days" aria-label="Prochaines disponibilités"></div>
+          <div class="bk-when">
+            <div class="bk-cal" id="bk-cal"></div>
+            <div class="bk-slots" id="bk-slots" aria-live="polite"></div>
+          </div>
+          <p class="bk-wait-cta">Aucun créneau ne vous convient&nbsp;? <button type="button" class="link-underline" id="bk-wait-open">Rejoindre la liste d'attente</button></p>
+        </section>
+
+        <!-- 3. COORDONNÉES -->
+        <section class="bk-panel" data-panel="coordonnees" aria-labelledby="bk-t3" hidden>
+          <h2 class="bk-panel__title" id="bk-t3">Vos <span class="italic">coordonnées</span></h2>
+          <form class="bk-form" id="bk-form" novalidate>
+            <div class="bk-form__grid">
+              <div class="field"><label class="label" for="bk-prenom">Prénom *</label><input class="input" id="bk-prenom" name="prenom" autocomplete="given-name" required><p class="field__error"></p></div>
+              <div class="field"><label class="label" for="bk-nom">Nom *</label><input class="input" id="bk-nom" name="nom" autocomplete="family-name" required><p class="field__error"></p></div>
+              <div class="field"><label class="label" for="bk-email">E-mail *</label><input class="input" id="bk-email" name="email" type="email" autocomplete="email" required><p class="field__error"></p></div>
+              <div class="field"><label class="label" for="bk-tel">Téléphone *</label><input class="input" id="bk-tel" name="tel" type="tel" autocomplete="tel" required><p class="field__error"></p></div>
+              <div class="field bk-form__full"><label class="label" for="bk-note">Un mot pour l'institut <span class="muted">(facultatif)</span></label><textarea class="textarea" id="bk-note" name="note" rows="3" placeholder="Une inspiration, une allergie, une pose d'une autre prothésiste…"></textarea></div>
+            </div>
+            <div class="bk-guarantee">
+              <p class="bk-guarantee__title">Garantie du rendez-vous</p>
+              <p id="bk-policy"></p>
+              <p class="bk-guarantee__demo"><span class="badge badge--demo">Démonstration</span> Dans la version connectée, la carte est saisie dans le module sécurisé de Square&nbsp;: aucune donnée bancaire ne transite par ce site. Ici, aucune carte n'est demandée.</p>
+            </div>
+            <label class="choice bk-consent"><input type="checkbox" name="consent" id="bk-consent" required><span class="choice__box" aria-hidden="true"></span><span>J'accepte que mes informations soient utilisées par l'institut pour gérer ce rendez-vous.</span></label>
+            <p class="field__error" id="bk-consent-err"></p>
+          </form>
+        </section>
+
+        <!-- 4. RÉCAPITULATIF -->
+        <section class="bk-panel" data-panel="recapitulatif" aria-labelledby="bk-t4" hidden>
+          <h2 class="bk-panel__title" id="bk-t4">Votre <span class="italic">rendez-vous</span></h2>
+          <div class="bk-recap" id="bk-recap"></div>
+        </section>
+
+        <!-- 5. CONFIRMATION -->
+        <section class="bk-panel bk-done" data-panel="confirmation" aria-labelledby="bk-t5" hidden>
+          <svg class="bk-done__mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M38 62l15 15 30-34"/></svg>
+          <h2 class="bk-panel__title" id="bk-t5"></h2>
+          <div id="bk-done-body"></div>
+        </section>
+      </div>
+
+      <!-- Résumé (colonne sur ordinateur, barre fixe sur téléphone) -->
+      <aside class="bk-sum" id="bk-sum" aria-label="Votre sélection">
+        <div class="bk-sum__card">
+          <p class="bk-sum__kicker">Votre sélection</p>
+          <ul class="bk-sum__list" id="bk-sum-list"></ul>
+          <p class="bk-sum__when" id="bk-sum-when"></p>
+          <dl class="bk-sum__totals">
+            <div><dt>Durée</dt><dd id="bk-sum-dur">—</dd></div>
+            <div><dt>Total</dt><dd id="bk-sum-total">—</dd></div>
+          </dl>
+          <div class="bk-sum__actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="bk-back">Retour</button>
+            <button type="button" class="btn btn--bordeaux" id="bk-continue" data-magnetic>Suivant</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Liste d'attente -->
+  <div class="bk-sheet" id="bk-wait" role="dialog" aria-modal="true" aria-labelledby="bk-wait-title" hidden>
+    <div class="bk-sheet__scrim" data-close></div>
+    <div class="bk-sheet__panel">
+      <button type="button" class="bk-sheet__close" data-close aria-label="Fermer la liste d'attente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      <p class="kicker"><span>Liste d'attente</span>Prévenez-moi</p>
+      <h2 class="bk-panel__title" id="bk-wait-title">Être prévenue <span class="italic">d'une place</span></h2>
+      <form id="bk-wait-form" novalidate>
+        <p class="label">Vos jours préférés</p>
+        <div class="bk-chips" id="bk-wait-days"></div>
+        <p class="label">Moment de la journée</p>
+        <div class="bk-chips" id="bk-wait-moment">
+          <label class="bk-chip"><input type="radio" name="moment" value="Peu importe" checked><span>Peu importe</span></label>
+          <label class="bk-chip"><input type="radio" name="moment" value="Matin"><span>Matin</span></label>
+          <label class="bk-chip"><input type="radio" name="moment" value="Après-midi"><span>Après-midi</span></label>
+        </div>
+        <div class="bk-form__grid">
+          <div class="field"><label class="label" for="bw-prenom">Prénom *</label><input class="input" id="bw-prenom" required autocomplete="given-name"><p class="field__error"></p></div>
+          <div class="field"><label class="label" for="bw-email">E-mail *</label><input class="input" id="bw-email" type="email" required autocomplete="email"><p class="field__error"></p></div>
+        </div>
+        <button type="submit" class="btn btn--bordeaux btn--block">M'inscrire sur la liste d'attente</button>
+      </form>
+      <div id="bk-wait-done" hidden></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data/site.js"></script>
+  <script src="assets/js/data/reservation.js"></script>
+  <script src="assets/js/logo-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking/providers.js"></script>
+  <script src="assets/js/pages/reservation.js"></script>
+</body>
+</html>
